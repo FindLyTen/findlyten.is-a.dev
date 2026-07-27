@@ -3,40 +3,30 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Maxim Smirnov — Builder across 9 roles</title>
-  <meta name="description" content="Product builder, full-stack engineer, AI automation specialist, DevOps, quant developer. One builder, many roles — pick the lens you're hiring for.">
+  <title>Maxim Smirnov — Software Engineer & Product Builder</title>
+  <meta name="description" content="Software engineer and product builder from Moldova. Shipped production platforms on Next.js, Python backends, Telegram bots, and the infrastructure that runs them.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230f0f0e'/><circle cx='16' cy='16' r='10' fill='%2318c952'/></svg>">
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
     :root {
       --g0:#ffffff; --g1:#f7f7f5; --g2:#eeeeed; --g3:#dededd;
       --g4:#ababaa; --g5:#606060; --g6:#282826; --g7:#0f0f0e;
       --green:#18c952; --green-d:#12a340; --green-pale:#e6f9ed;
+      --blue:#3b82f6; --blue-pale:#eff6ff;
       --ease-out:cubic-bezier(0.16,1,0.3,1);
       --ease-spring:cubic-bezier(0.34,1.56,0.64,1);
     }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family:'Space Grotesk',system-ui,sans-serif;
-      background:var(--g0); color:var(--g7); font-size:17px;
-      line-height:1.6; -webkit-font-smoothing:antialiased; overflow-x:hidden;
-    }
+    html { scroll-behavior:smooth; }
+    body { font-family:'Space Grotesk',system-ui,sans-serif; background:var(--g0); color:var(--g7); font-size:17px; line-height:1.6; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
 
-    /* NAV */
     nav { position:fixed; top:0; left:0; right:0; z-index:100; height:58px; }
-    nav::before {
-      content:''; position:absolute; inset:0;
-      background:rgba(255,255,255,0.88);
-      backdrop-filter:blur(18px) saturate(160%);
-      -webkit-backdrop-filter:blur(18px) saturate(160%);
-      border-bottom:1px solid var(--g2); z-index:-1;
-    }
+    nav::before { content:''; position:absolute; inset:0; background:rgba(255,255,255,0.88); backdrop-filter:blur(18px) saturate(160%); -webkit-backdrop-filter:blur(18px) saturate(160%); border-bottom:1px solid var(--g2); z-index:-1; }
     .nav-inner { max-width:1140px; margin:0 auto; padding:0 40px; height:100%; display:flex; align-items:center; justify-content:space-between; gap:20px; }
     .nav-name { font-size:17px; font-weight:700; color:var(--g7); text-decoration:none; letter-spacing:-0.02em; }
-    .nav-status { display:inline-flex; align-items:center; gap:6px; background:var(--green-pale); border:1px solid rgba(24,201,82,0.25); border-radius:100px; padding:4px 12px; font-size:13px; font-weight:600; color:var(--green-d); white-space:nowrap; }
+    .nav-status { display:inline-flex; align-items:center; gap:7px; background:var(--green-pale); border:1px solid rgba(24,201,82,0.25); border-radius:100px; padding:4px 12px; font-size:13px; font-weight:600; color:var(--green-d); white-space:nowrap; }
     .nav-status::before { content:''; width:6px; height:6px; border-radius:50%; background:var(--green); box-shadow:0 0 6px var(--green); animation:pulse 2s ease-in-out infinite; }
     @keyframes pulse { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:.6; transform:scale(.85); } }
     .nav-links { display:flex; gap:28px; list-style:none; }
@@ -48,68 +38,99 @@
     .wrap { max-width:1140px; margin:0 auto; padding:0 40px; }
 
     /* HERO */
-    .hero { padding:140px 0 50px; }
+    .hero { padding:140px 0 60px; display:grid; grid-template-columns:1fr 340px; gap:64px; align-items:center; }
     .hero-eyebrow { font-size:14px; font-weight:600; color:var(--green-d); letter-spacing:0.04em; margin-bottom:18px; opacity:0; animation:fadeUp .6s var(--ease-out) .05s forwards; }
     .hero h1 {
-      font-size:clamp(48px,6.5vw,92px); font-weight:700; line-height:1.0;
-      letter-spacing:-0.045em; color:var(--g7); margin-bottom:28px; max-width:1000px;
+      font-size:clamp(46px,5.8vw,80px); font-weight:700; line-height:1.0;
+      letter-spacing:-0.045em; color:var(--g7); margin-bottom:26px;
       opacity:0; animation:fadeUp .8s var(--ease-out) .12s forwards;
     }
     .hero h1 em { font-family:'Instrument Serif',serif; font-style:italic; font-weight:400; color:var(--green); letter-spacing:-0.02em; }
-    .hero-sub { font-size:20px; font-weight:300; color:var(--g5); line-height:1.65; max-width:620px; margin-bottom:36px; opacity:0; animation:fadeUp .7s var(--ease-out) .24s forwards; }
+    .hero-sub { font-size:19px; font-weight:300; color:var(--g5); line-height:1.7; max-width:560px; margin-bottom:34px; opacity:0; animation:fadeUp .7s var(--ease-out) .24s forwards; }
     .hero-sub strong { color:var(--g7); font-weight:600; }
-    .hero-meta { display:flex; gap:32px; flex-wrap:wrap; opacity:0; animation:fadeUp .6s var(--ease-out) .36s forwards; }
-    .hero-meta div { font-size:14px; color:var(--g4); }
-    .hero-meta strong { display:block; font-size:24px; font-weight:700; color:var(--g7); letter-spacing:-0.03em; margin-bottom:2px; }
-    .hero-meta strong .g { color:var(--green); }
+    .hero-cta { display:flex; gap:10px; flex-wrap:wrap; opacity:0; animation:fadeUp .6s var(--ease-out) .36s forwards; }
+    .btn-d { background:var(--g7); color:#fff; font-size:15px; font-weight:600; padding:13px 24px; border-radius:8px; text-decoration:none; transition:background .2s, transform .15s; display:inline-flex; align-items:center; gap:8px; }
+    .btn-d:hover { background:var(--g6); transform:translateY(-1px); }
+    .btn-l { border:1.5px solid var(--g3); color:var(--g6); font-size:15px; font-weight:500; padding:13px 24px; border-radius:8px; text-decoration:none; transition:border-color .2s, background .2s; }
+    .btn-l:hover { border-color:var(--g4); background:var(--g1); }
+    .hero-photo { aspect-ratio:3/4; border-radius:16px; overflow:hidden; background:var(--g2); opacity:0; animation:fadeUp .8s var(--ease-out) .3s forwards; box-shadow:0 20px 60px rgba(0,0,0,0.08); }
+    .hero-photo img { width:100%; height:100%; object-fit:cover; }
 
-    /* ROLE GRID */
-    #roles { padding:60px 0 100px; }
-    .roles-header { margin-bottom:40px; display:flex; justify-content:space-between; align-items:flex-end; gap:24px; flex-wrap:wrap; }
-    .roles-header h2 { font-size:clamp(30px,3.4vw,46px); font-weight:700; letter-spacing:-0.04em; line-height:1.1; }
-    .roles-header p { font-size:16px; color:var(--g5); max-width:380px; font-weight:300; }
-    .roles-grid {
-      display:grid; grid-template-columns:repeat(3,1fr); gap:14px;
-    }
-    .role-card {
-      background:var(--g0); border:1.5px solid var(--g3); border-radius:14px;
-      padding:28px 26px 24px; text-decoration:none; color:inherit; position:relative; overflow:hidden;
-      transition:border-color .3s, transform .3s var(--ease-out), box-shadow .3s;
-      display:flex; flex-direction:column; min-height:220px;
-    }
-    .role-card::before {
-      content:''; position:absolute; inset:0;
-      background:linear-gradient(135deg,rgba(24,201,82,0.06) 0%,transparent 60%);
-      opacity:0; transition:opacity .3s; pointer-events:none;
-    }
-    .role-card:hover { border-color:rgba(24,201,82,0.5); transform:translateY(-4px); box-shadow:0 14px 40px rgba(0,0,0,0.08); }
-    .role-card:hover::before { opacity:1; }
-    .role-card > * { position:relative; z-index:1; }
-    .role-num { font-size:12px; font-weight:700; color:var(--g4); letter-spacing:0.08em; margin-bottom:14px; }
-    .role-title { font-size:22px; font-weight:700; letter-spacing:-0.025em; color:var(--g7); line-height:1.15; margin-bottom:6px; }
-    .role-tag { font-size:12px; font-weight:600; color:var(--green-d); background:var(--green-pale); padding:3px 9px; border-radius:5px; display:inline-block; margin-bottom:12px; letter-spacing:0.04em; text-transform:uppercase; }
-    .role-desc { font-size:14px; color:var(--g5); line-height:1.6; font-weight:300; flex:1; margin-bottom:18px; }
-    .role-stack { display:flex; flex-wrap:wrap; gap:5px; margin-bottom:18px; }
-    .role-stack span { font-size:11px; color:var(--g5); background:var(--g1); border:1px solid var(--g2); padding:3px 8px; border-radius:5px; font-weight:500; }
-    .role-link { font-size:14px; font-weight:600; color:var(--g7); display:inline-flex; align-items:center; gap:5px; }
-    .role-link svg { transition:transform .2s; }
-    .role-card:hover .role-link svg { transform:translateX(4px); color:var(--green); }
+    /* STATS BAR */
+    .stats { display:grid; grid-template-columns:repeat(4,1fr); border:1.5px solid rgba(24,201,82,0.4); border-radius:14px; overflow:hidden; margin:50px 0 100px; box-shadow:0 0 28px rgba(24,201,82,0.10); opacity:0; animation:fadeUp .6s var(--ease-out) .5s forwards; }
+    .stat { padding:26px 28px; border-right:1.5px solid rgba(24,201,82,0.22); }
+    .stat:last-child { border-right:none; }
+    .stat-n { font-size:38px; font-weight:700; letter-spacing:-0.04em; color:var(--g7); line-height:1; margin-bottom:5px; }
+    .stat-n .g { color:var(--green); }
+    .stat-l { font-size:13px; color:var(--g4); font-weight:500; line-height:1.4; }
+
+    /* SECTION */
+    section { padding:80px 0; }
+    .s-head { margin-bottom:48px; max-width:680px; }
+    .s-eyebrow { font-size:12px; font-weight:700; color:var(--green-d); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:14px; }
+    .s-title { font-size:clamp(30px,3.6vw,48px); font-weight:700; letter-spacing:-0.04em; line-height:1.05; margin-bottom:14px; }
+    .s-title em { font-family:'Instrument Serif',serif; font-style:italic; font-weight:400; color:var(--green); }
+    .s-lead { font-size:18px; font-weight:300; color:var(--g5); line-height:1.7; }
+
+    /* WORK */
+    #work { background:var(--g1); }
+    .work-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .work-card { background:var(--g0); border:1.5px solid var(--g3); border-radius:16px; padding:32px; text-decoration:none; color:inherit; position:relative; overflow:hidden; transition:border-color .3s, transform .3s var(--ease-out), box-shadow .3s; display:flex; flex-direction:column; min-height:280px; }
+    .work-card::before { content:''; position:absolute; inset:0; background:linear-gradient(135deg,rgba(24,201,82,0.06) 0%,transparent 60%); opacity:0; transition:opacity .3s; pointer-events:none; }
+    .work-card:hover { border-color:rgba(24,201,82,0.5); transform:translateY(-4px); box-shadow:0 14px 40px rgba(0,0,0,0.08); }
+    .work-card:hover::before { opacity:1; }
+    .work-card > * { position:relative; }
+    .work-cat { font-size:11px; font-weight:700; color:var(--green-d); background:var(--green-pale); padding:4px 10px; border-radius:5px; letter-spacing:0.06em; text-transform:uppercase; display:inline-block; margin-bottom:16px; align-self:flex-start; }
+    .work-title { font-size:24px; font-weight:700; letter-spacing:-0.025em; color:var(--g7); line-height:1.15; margin-bottom:8px; }
+    .work-desc { font-size:14px; color:var(--g5); line-height:1.65; font-weight:300; margin-bottom:18px; flex:1; }
+    .work-tech { display:flex; flex-wrap:wrap; gap:5px; margin-bottom:18px; }
+    .work-tech span { font-size:11px; color:var(--g5); background:var(--g1); border:1px solid var(--g2); padding:3px 8px; border-radius:5px; font-weight:500; }
+    .work-foot { display:flex; justify-content:space-between; align-items:center; padding-top:18px; border-top:1px solid var(--g2); }
+    .work-link { font-size:14px; font-weight:600; color:var(--g7); display:inline-flex; align-items:center; gap:5px; }
+    .work-link svg { transition:transform .2s; }
+    .work-card:hover .work-link svg { transform:translateX(4px); color:var(--green); }
+    .work-live { font-size:12px; color:var(--green-d); font-weight:600; display:inline-flex; align-items:center; gap:5px; }
+    .work-live::before { content:''; width:6px; height:6px; border-radius:50%; background:var(--green); box-shadow:0 0 6px var(--green); }
+
+    /* CAPABILITIES */
+    .caps { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+    .cap { padding:28px 24px; background:var(--g1); border-radius:12px; border:1px solid var(--g2); }
+    .cap-icon { width:36px; height:36px; border-radius:9px; background:var(--green-pale); display:flex; align-items:center; justify-content:center; margin-bottom:16px; color:var(--green-d); }
+    .cap-icon svg { width:20px; height:20px; }
+    .cap h3 { font-size:17px; font-weight:700; color:var(--g7); margin-bottom:10px; letter-spacing:-0.02em; }
+    .cap p { font-size:14px; color:var(--g5); line-height:1.6; font-weight:300; margin-bottom:14px; }
+    .cap-tags { display:flex; flex-wrap:wrap; gap:4px; }
+    .cap-tags span { font-size:11px; color:var(--g5); background:var(--g0); border:1px solid var(--g3); padding:3px 7px; border-radius:4px; font-weight:500; }
+
+    /* ROLES LINKS */
+    #roles-link { background:var(--g7); color:#fff; }
+    #roles-link .s-eyebrow { color:var(--green); }
+    #roles-link .s-title { color:#fff; }
+    #roles-link .s-lead { color:rgba(255,255,255,0.65); }
+    .role-list { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+    .role-pill { background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:10px; padding:18px 18px; text-decoration:none; color:rgba(255,255,255,0.85); transition:background .2s, border-color .2s, transform .15s; }
+    .role-pill:hover { background:rgba(24,201,82,0.1); border-color:rgba(24,201,82,0.4); transform:translateY(-2px); }
+    .role-pill-n { font-size:11px; font-weight:700; color:var(--green); letter-spacing:0.08em; margin-bottom:6px; }
+    .role-pill-t { font-size:15px; font-weight:600; color:#fff; margin-bottom:4px; }
+    .role-pill-d { font-size:12px; color:rgba(255,255,255,0.5); line-height:1.4; font-weight:300; }
 
     /* ABOUT */
-    #about { padding:100px 0; background:var(--g1); }
-    .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:start; }
-    .about-grid h2 { font-size:clamp(34px,3.8vw,54px); font-weight:700; letter-spacing:-0.04em; line-height:1.05; margin-bottom:20px; }
+    #about { padding:100px 0; }
+    .about-grid { display:grid; grid-template-columns:1.2fr 1fr; gap:80px; align-items:start; }
+    .about-grid h2 { font-size:clamp(32px,3.6vw,48px); font-weight:700; letter-spacing:-0.04em; line-height:1.1; margin-bottom:24px; }
     .about-grid p { font-size:17px; font-weight:300; color:var(--g5); line-height:1.8; margin-bottom:16px; }
     .about-grid p strong { color:var(--g7); font-weight:600; }
-    .facts { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
-    .fact { padding:24px; background:var(--g0); border:1.5px solid var(--g3); border-radius:12px; }
-    .fact-n { font-size:32px; font-weight:700; letter-spacing:-0.03em; color:var(--g7); line-height:1; margin-bottom:6px; }
-    .fact-n .g { color:var(--green); }
-    .fact-l { font-size:13px; color:var(--g4); font-weight:500; line-height:1.4; }
+    .about-grid p em { font-family:'Instrument Serif',serif; font-style:italic; color:var(--green); font-weight:400; font-size:1.05em; }
+    .langs { background:var(--g1); border:1px solid var(--g2); border-radius:14px; padding:28px; }
+    .langs h4 { font-size:13px; font-weight:700; color:var(--g5); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:18px; }
+    .lang-row { display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--g2); }
+    .lang-row:last-child { border-bottom:none; }
+    .lang-name { font-size:15px; font-weight:600; color:var(--g7); }
+    .lang-level { font-size:13px; color:var(--g4); font-weight:500; }
 
     /* CONTACT */
     #contact { padding:100px 0; }
-    .contact-card { background:var(--g7); color:#fff; border-radius:20px; padding:64px 56px; text-align:center; position:relative; overflow:hidden; }
+    .contact-card { background:var(--g7); color:#fff; border-radius:20px; padding:64px 56px; text-align:center; position:relative; overflow:hidden; border:1.5px solid rgba(255,255,255,0.05); }
     .contact-card::before { content:''; position:absolute; inset:0; background:radial-gradient(circle at 50% 0%,rgba(24,201,82,0.18) 0%,transparent 60%); pointer-events:none; }
     .contact-card h2 { font-size:clamp(30px,3.6vw,48px); font-weight:700; letter-spacing:-0.04em; line-height:1.1; margin-bottom:16px; position:relative; }
     .contact-card h2 em { font-family:'Instrument Serif',serif; font-style:italic; font-weight:400; color:var(--green); }
@@ -119,29 +140,34 @@
     .contact-links a:hover { transform:translateY(-2px); }
     .c-primary { background:var(--green); color:#fff; }
     .c-primary:hover { background:var(--green-d); }
-    .c-secondary { background:rgba(255,255,255,0.08); color:#fff; border:1px solid rgba(255,255,255,0.15); }
+    .c-secondary { background:rgba(255,255,255,0.08); color:#fff; border:1px solid rgba(255,255,255,0.12); }
     .c-secondary:hover { background:rgba(255,255,255,0.14); }
 
-    /* ANIMATIONS */
     @keyframes fadeUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
-
     .reveal { opacity:0; transform:translateY(24px); transition:opacity .7s var(--ease-out), transform .7s var(--ease-out); }
     .reveal.on { opacity:1; transform:translateY(0); }
 
-    /* RESPONSIVE */
-    @media (max-width:900px) {
-      .nav-links { display:none; }
-      .hero { padding:110px 0 40px; }
-      .roles-grid { grid-template-columns:1fr 1fr; }
-      .about-grid { grid-template-columns:1fr; gap:36px; }
-      .contact-card { padding:48px 28px; }
+    @media (max-width:980px) {
+      .hero { grid-template-columns:1fr; padding:120px 0 40px; }
+      .hero-photo { max-width:300px; }
+      .stats { grid-template-columns:1fr 1fr; }
+      .stat:nth-child(2) { border-right:none; }
+      .stat:nth-child(1), .stat:nth-child(2) { border-bottom:1.5px solid rgba(24,201,82,0.22); }
+      .work-grid { grid-template-columns:1fr; }
+      .caps { grid-template-columns:1fr 1fr; }
+      .role-list { grid-template-columns:1fr 1fr; }
+      .about-grid { grid-template-columns:1fr; gap:40px; }
     }
     @media (max-width:600px) {
       .wrap { padding:0 24px; }
       .nav-inner { padding:0 24px; }
-      .nav-status { display:none; }
-      .roles-grid { grid-template-columns:1fr; }
-      .facts { grid-template-columns:1fr; }
+      .nav-status, .nav-links { display:none; }
+      .stats { grid-template-columns:1fr; }
+      .stat { border-right:none !important; border-bottom:1.5px solid rgba(24,201,82,0.22); }
+      .stat:last-child { border-bottom:none; }
+      .caps { grid-template-columns:1fr; }
+      .role-list { grid-template-columns:1fr; }
+      .contact-card { padding:48px 28px; }
     }
   </style>
 </head>
@@ -150,140 +176,246 @@
 <nav>
   <div class="nav-inner">
     <a href="/" class="nav-name">Maxim Smirnov</a>
-    <span class="nav-status">Open to roles</span>
+    <span class="nav-status">Open to work</span>
     <ul class="nav-links">
-      <li><a href="#roles">Roles</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#caps">Capabilities</a></li>
       <li><a href="#about">About</a></li>
-      <li><a href="freelance.html">Work</a></li>
     </ul>
     <a href="#contact" class="nav-hire">Hire me</a>
   </div>
 </nav>
 
 <header class="hero wrap">
-  <div class="hero-eyebrow">Moldova · Remote · 4 languages</div>
-  <h1>I build the product, <em>the backend, the bots,</em> and the infrastructure they run on.</h1>
-  <p class="hero-sub">Most candidates fit one box. I've shipped <strong>production platforms end-to-end</strong> — marketplace, agency, trading system, OSINT tooling, 6+ Telegram bots, and the DevOps layer that keeps 13 services alive on a self-managed VPS fleet. <strong>Pick the role you're hiring for</strong> — I've built something real for it.</p>
-  <div class="hero-meta">
-    <div><strong>23</strong>projects shipped</div>
-    <div><strong>13</strong>live services</div>
-    <div><strong>1.8k<span class="g">+</span></strong>Python files</div>
-    <div><strong>4</strong>languages spoken</div>
+  <div>
+    <div class="hero-eyebrow">Software Engineer · Moldova · Remote</div>
+    <h1>I ship products end-to-end — <em>frontend, backend, bots, infrastructure.</em></h1>
+    <p class="hero-sub">I'm a software engineer who builds things that actually run. Two products I founded are <strong>live with real users</strong> — a Next.js marketplace and a multilingual digital agency. I also run <strong>13 production services</strong> on a self-managed VPS fleet: Telegram bots, FastAPI services, an LLM-powered analysis system, and the DevOps layer that keeps it all up.</p>
+    <div class="hero-cta">
+      <a href="Maxim_Smirnov_Resume.pdf" class="btn-d">Resume PDF <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></a>
+      <a href="#work" class="btn-l">See what I've built</a>
+    </div>
   </div>
+  <div class="hero-photo"><img src="me.png" alt="Maxim Smirnov"></div>
 </header>
 
-<section id="roles" class="wrap">
-  <div class="roles-header">
-    <h2>Choose your lens.</h2>
-    <p>Same builder, different framing. Each page highlights the projects, stack, and outcomes relevant to that role.</p>
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><div class="stat-n">2</div><div class="stat-l">Live products founded solo</div></div>
+    <div class="stat"><div class="stat-n">13</div><div class="stat-l">Services in production</div></div>
+    <div class="stat"><div class="stat-n">6<span class="g">+</span></div><div class="stat-l">Telegram bots shipped</div></div>
+    <div class="stat"><div class="stat-n">4</div><div class="stat-l">Spoken languages</div></div>
   </div>
-  <div class="roles-grid">
+</div>
 
-    <a href="pm.html" class="role-card reveal">
-      <div class="role-num">01</div>
-      <div class="role-title">Product Manager</div>
-      <div class="role-tag">Founder-grade PM</div>
-      <p class="role-desc">Spotted two empty niches in Moldova and shipped both — marketplace and digital agency — from research to live users. I think like a PM and ship like a founder.</p>
-      <div class="role-stack"><span>Discovery</span><span>GTM</span><span>Monetisation</span><span>Roadmap</span></div>
-      <div class="role-link">View PM profile <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
-    </a>
+<section id="work" class="reveal">
+  <div class="wrap">
+    <div class="s-head">
+      <div class="s-eyebrow">Selected work</div>
+      <h2 class="s-title">Things I've <em>actually shipped.</em></h2>
+      <p class="s-lead">Not tutorials. Not redesigns. Live platforms and services with real users and real infrastructure I built and operate myself.</p>
+    </div>
+    <div class="work-grid">
 
-    <a href="backend.html" class="role-card reveal">
-      <div class="role-num">02</div>
-      <div class="role-title">Backend / Python Developer</div>
-      <div class="role-tag">Production Python</div>
-      <p class="role-desc">Flask and FastAPI services in production, async pipelines with aiohttp, scrapers handling thousands of pages a day, SQLite/Postgres data layers designed from scratch.</p>
-      <div class="role-stack"><span>Python</span><span>FastAPI</span><span>Flask</span><span>asyncio</span><span>Postgres</span></div>
-      <div class="role-link">View Backend profile <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
-    </a>
+      <a href="freelance.html" class="work-card">
+        <span class="work-cat">Marketplace</span>
+        <h3 class="work-title">Freelance Moldova</h3>
+        <p class="work-desc">Founded and shipped Moldova's first free freelance marketplace — Next.js 14 App Router, PostgreSQL with Prisma, NextAuth with custom JWT callbacks, PayPal Checkout integration, and a full RU/RO bilingual interface. Designed 12 database models with composite indexes, email verification, and anti-spam limits. Ranks on Google's first page for "фриланс Молдова".</p>
+        <div class="work-tech"><span>Next.js 14</span><span>TypeScript</span><span>Prisma</span><span>PostgreSQL</span><span>NextAuth</span><span>Docker</span><span>PayPal</span></div>
+        <div class="work-foot">
+          <span class="work-live">Live · freelance-moldova.com</span>
+          <span class="work-link">Case study <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+        </div>
+      </a>
 
-    <a href="ai-builder.html" class="role-card reveal">
-      <div class="role-num">03</div>
-      <div class="role-title">AI Builder / Automation</div>
-      <div class="role-tag">LLM + agents in prod</div>
-      <p class="role-desc">Claude + Groq API integrations powering live market analysis, MCP servers, agent workflows, prompt engineering for trading decisions. Not prototypes — systems running 24/7.</p>
-      <div class="role-stack"><span>Claude API</span><span>Groq</span><span>MCP</span><span>Agents</span><span>Prompt eng</span></div>
-      <div class="role-link">View AI Builder profile <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
-    </a>
+      <a href="van7.html" class="work-card">
+        <span class="work-cat">Digital Agency</span>
+        <h3 class="work-title">VAN7 Moldova</h3>
+        <p class="work-desc">Built Moldova's first dedicated digital agency site from scratch — a custom internationalisation system supporting 4 languages (EN/RU/RO/UK) with no framework. 34+ services across 6 categories, animated hero with word carousel, marquee ticker, cursor spotlight effect, sticky navbar with backdrop blur, and per-language directory routing.</p>
+        <div class="work-tech"><span>HTML5</span><span>CSS Grid/Flexbox</span><span>Vanilla JS ES6+</span><span>Custom i18n</span><span>Nginx</span><span>Cloudflare CDN</span></div>
+        <div class="work-foot">
+          <span class="work-live">Live · van7-moldova.com</span>
+          <span class="work-link">Case study <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+        </div>
+      </a>
 
-    <a href="devops.html" class="role-card reveal">
-      <div class="role-num">04</div>
-      <div class="role-title">DevOps / Sysadmin</div>
-      <div class="role-tag">Self-managed VPS fleet</div>
-      <p class="role-desc">13 systemd services across a 2-VPS cluster connected over Tailscale mesh. Docker, Nginx reverse proxy, rclone-to-Mega disaster recovery, automated deployments, custom FastAPI ops dashboard.</p>
-      <div class="role-stack"><span>Linux</span><span>Docker</span><span>Nginx</span><span>systemd</span><span>Tailscale</span></div>
-      <div class="role-link">View DevOps profile <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
-    </a>
+      <div class="work-card">
+        <span class="work-cat">Production Bots</span>
+        <h3 class="work-title">Telegram Bot Fleet</h3>
+        <p class="work-desc">Six Telegram bots running as systemd services, handling real users daily. Built on aiogram 3.x (async) and Telethon (managing 298 live sessions). Use cases span media downloading, leak detection, catalog-to-channel syndication, promotional campaigns, and discount aggregation — each with its own SQLite state and background workers.</p>
+        <div class="work-tech"><span>aiogram 3</span><span>Telethon</span><span>Python asyncio</span><span>SQLite</span><span>systemd</span></div>
+        <div class="work-foot">
+          <span class="work-live">6 services · 24/7 uptime</span>
+          <span class="work-link">See backend profile <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+        </div>
+      </div>
 
-    <a href="fullstack.html" class="role-card reveal">
-      <div class="role-num">05</div>
-      <div class="role-title">Full-stack Developer</div>
-      <div class="role-tag">Next.js + Python</div>
-      <p class="role-desc">Founded and shipped Freelance Moldova solo — Next.js 14 App Router, TypeScript, Prisma, Postgres, NextAuth, Docker, PayPal — alongside the Python backend services that feed it.</p>
-      <div class="role-stack"><span>Next.js 14</span><span>TypeScript</span><span>Prisma</span><span>Postgres</span><span>Docker</span></div>
-      <div class="role-link">View Full-stack profile <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
-    </a>
+      <div class="work-card">
+        <span class="work-cat">AI System</span>
+        <h3 class="work-title">LLM-Powered Analysis Pipeline</h3>
+        <p class="work-desc">Production system integrating Claude and Groq APIs for real-time market analysis. Augmented with an ML layer (scikit-learn, xgboost) that retrains on live outcomes via a self-learning loop persisted to SQLite and JSON state. Includes signal tracking, knowledge feeders, and a training data generator that turns operational history into datasets.</p>
+        <div class="work-tech"><span>Claude API</span><span>Groq</span><span>scikit-learn</span><span>xgboost</span><span>pandas</span><span>SQLite</span></div>
+        <div class="work-foot">
+          <span class="work-live">Live · self-learning loop</span>
+          <span class="work-link">See AI builder profile <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+        </div>
+      </div>
 
-    <a href="telegram.html" class="role-card reveal">
-      <div class="role-num">06</div>
-      <div class="role-title">Telegram Bot Developer</div>
-      <div class="role-tag">6+ bots in production</div>
-      <p class="role-desc">Media downloader, leak parser, catalog-to-channel syndication, promo engine, discount aggregator — built on aiogram 3.x and Telethon (298 live sessions). Real users, real uptime.</p>
-      <div class="role-stack"><span>aiogram 3</span><span>Telethon</span><span>PTB</span><span>SQLite</span></div>
-      <div class="role-link">View Bot Dev profile <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
-    </a>
+      <div class="work-card">
+        <span class="work-cat">Internal Platform</span>
+        <h3 class="work-title">VPS Operations Dashboard</h3>
+        <p class="work-desc">Custom FastAPI dashboard for managing a 2-VPS cluster connected over a Tailscale mesh. Live service control via subprocess with a security whitelist, real-time system metrics via psutil, multi-server orchestration, ANSI log parsing, and a CORS-locked web UI. Replaces half a dozen manual SSH sessions.</p>
+        <div class="work-tech"><span>FastAPI</span><span>psutil</span><span>subprocess</span><span>Tailscale</span><span>CORS</span></div>
+        <div class="work-foot">
+          <span class="work-live">Internal · runs 13 services</span>
+          <span class="work-link">See DevOps profile <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+        </div>
+      </div>
 
-    <a href="quant.html" class="role-card reveal">
-      <div class="role-num">07</div>
-      <div class="role-title">Quantitative / Trading Dev</div>
-      <div class="role-tag">ML-augmented trading</div>
-      <p class="role-desc">Self-learning trading bot running on Bybit + BingX. ML pipeline (scikit-learn, xgboost) trained on real trade outcomes, LLM-augmented market analysis via Claude + Groq, signal tracking from Telegram channels.</p>
-      <div class="role-stack"><span>scikit-learn</span><span>xgboost</span><span>pybit</span><span>ta</span><span>pandas</span></div>
-      <div class="role-link">View Quant profile <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
-    </a>
+      <div class="work-card">
+        <span class="work-cat">Web Catalog</span>
+        <h3 class="work-title">Marabqa Jobs Catalog</h3>
+        <p class="work-desc">A pure HTML/CSS/JS job board catalog with a Flask API backend — no framework, no build step. 34 country categories, 122 indexed sites, visit tracking via localStorage, animated cards, dark-blue design system, flag auto-detection from country names, and a tagging system for site types. Self-designed and shipped.</p>
+        <div class="work-tech"><span>Vanilla JS</span><span>Flask</span><span>CSS design system</span><span>localStorage</span><span>Nginx</span></div>
+        <div class="work-foot">
+          <span class="work-live">Live · Tailscale-gated</span>
+          <span class="work-link">See UX/UI profile <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+        </div>
+      </div>
 
-    <a href="ux-ui.html" class="role-card reveal">
-      <div class="role-num">08</div>
-      <div class="role-title">UX/UI Designer</div>
-      <div class="role-tag">Pixel-system thinking</div>
-      <p class="role-desc">Design systems in CSS variables, custom internationalisation across 4 languages, cursor spotlights, animated word carousels, accessible dark/light themes. This portfolio is also a case study.</p>
-      <div class="role-stack"><span>Design systems</span><span>CSS</span><span>i18n</span><span>Motion</span></div>
-      <div class="role-link">View UX/UI profile <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
-    </a>
-
-    <a href="data.html" class="role-card reveal">
-      <div class="role-num">09</div>
-      <div class="role-title">Data Engineer / Scraper</div>
-      <div class="role-tag">Scale scraping pipelines</div>
-      <p class="role-desc">Production scraping systems — BeautifulSoup + lxml + async httpx — powering parsers that index thousands of business listings, job postings, and product catalogs. OSINT platform with modular tooling.</p>
-      <div class="role-stack"><span>BeautifulSoup</span><span>lxml</span><span>pandas</span><span>SQLite</span><span>httpx</span></div>
-      <div class="role-link">View Data profile <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></div>
-    </a>
-
+    </div>
   </div>
 </section>
 
-<section id="about" class="reveal">
-  <div class="wrap about-grid">
-    <div>
-      <h2>One builder. Many surfaces.</h2>
-      <p>I'm a product builder from <strong>Moldova</strong> who gets genuinely excited about spotting problems that don't have good solutions yet — and then <strong>building them myself</strong>, end to end.</p>
-      <p>My edge isn't a single specialisation. It's the range: I can take an idea from <strong>market gap → shipped product → live infrastructure → growing user base</strong>, and I've done it more than once.</p>
-      <p>I speak four languages — <strong>Ukrainian, Russian, English, Romanian</strong> — and I'm comfortable operating across Eastern European markets.</p>
+<section id="caps" class="reveal">
+  <div class="wrap">
+    <div class="s-head">
+      <div class="s-eyebrow">Capabilities</div>
+      <h2 class="s-title">What I actually do.</h2>
+      <p class="s-lead">Six concrete areas where I have shipped real code into production. No padding, no buzzwords I can't defend in an interview.</p>
     </div>
-    <div class="facts">
-      <div class="fact"><div class="fact-n">2<span class="g">+</span></div><div class="fact-l">Products founded and shipped solo</div></div>
-      <div class="fact"><div class="fact-n">13</div><div class="fact-l">Concurrent services in production</div></div>
-      <div class="fact"><div class="fact-n">298</div><div class="fact-l">Live Telethon sessions managed</div></div>
-      <div class="fact"><div class="fact-n">99.9<span class="g">%</span></div><div class="fact-l">Uptime on self-managed VPS</div></div>
+    <div class="caps">
+
+      <div class="cap">
+        <div class="cap-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20M4 19.5A2.5 2.5 0 004 22M4 19.5V5a2 2 0 012-2h14v14"/></svg></div>
+        <h3>Product & Web</h3>
+        <p>From market research to deployed product — full ownership, repeatedly.</p>
+        <div class="cap-tags"><span>Next.js 14</span><span>React</span><span>TypeScript</span><span>Tailwind</span><span>Prisma</span></div>
+      </div>
+
+      <div class="cap">
+        <div class="cap-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+        <h3>Backend & APIs</h3>
+        <p>Async Python services in production, REST APIs, database design.</p>
+        <div class="cap-tags"><span>Python</span><span>FastAPI</span><span>Flask</span><span>PostgreSQL</span><span>SQLite</span><span>asyncio</span></div>
+      </div>
+
+      <div class="cap">
+        <div class="cap-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg></div>
+        <h3>DevOps & Infra</h3>
+        <p>Self-managed VPS fleet, Docker, Nginx, systemd, Tailscale, backups.</p>
+        <div class="cap-tags"><span>Linux</span><span>Docker</span><span>Nginx</span><span>systemd</span><span>Tailscale</span><span>rclone</span></div>
+      </div>
+
+      <div class="cap">
+        <div class="cap-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><path d="M3.27 6.96L12 12l8.73-5.04M12 22.08V12"/></svg></div>
+        <h3>AI & Automation</h3>
+        <p>LLM integrations (Claude, Groq), ML pipelines, agent workflows.</p>
+        <div class="cap-tags"><span>Claude API</span><span>Groq</span><span>scikit-learn</span><span>xgboost</span><span>MCP</span></div>
+      </div>
+
+      <div class="cap">
+        <div class="cap-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg></div>
+        <h3>Bots & Integrations</h3>
+        <p>Six Telegram bots in production, plus scrapers and API integrations.</p>
+        <div class="cap-tags"><span>aiogram</span><span>Telethon</span><span>BeautifulSoup</span><span>lxml</span><span>httpx</span></div>
+      </div>
+
+      <div class="cap">
+        <div class="cap-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3zM18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5zM2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg></div>
+        <h3>Design & UI</h3>
+        <p>Design systems in CSS variables, motion, custom i18n, dark/light themes.</p>
+        <div class="cap-tags"><span>CSS</span><span>Design systems</span><span>Motion</span><span>i18n</span><span>SVG</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="roles-link" class="reveal">
+  <div class="wrap">
+    <div class="s-head">
+      <div class="s-eyebrow">Hiring for a specific role?</div>
+      <h2 class="s-title">Role-focused profiles.</h2>
+      <p class="s-lead">If you're hiring for a particular position, I've put together focused pages that highlight the projects, stack, and outcomes relevant to that role.</p>
+    </div>
+    <div class="role-list">
+      <a href="pm.html" class="role-pill">
+        <div class="role-pill-n">01</div>
+        <div class="role-pill-t">Product Manager</div>
+        <div class="role-pill-d">Founder-grade, two shipped products</div>
+      </a>
+      <a href="backend.html" class="role-pill">
+        <div class="role-pill-n">02</div>
+        <div class="role-pill-t">Backend / Python</div>
+        <div class="role-pill-d">FastAPI, Flask, asyncio, 6+ bots</div>
+      </a>
+      <a href="fullstack.html" class="role-pill">
+        <div class="role-pill-n">03</div>
+        <div class="role-pill-t">Full-stack Developer</div>
+        <div class="role-pill-d">Next.js 14 + Python end-to-end</div>
+      </a>
+      <a href="ai-builder.html" class="role-pill">
+        <div class="role-pill-n">04</div>
+        <div class="role-pill-t">AI Builder</div>
+        <div class="role-pill-d">LLM + ML in production</div>
+      </a>
+      <a href="devops.html" class="role-pill">
+        <div class="role-pill-n">05</div>
+        <div class="role-pill-t">DevOps / Sysadmin</div>
+        <div class="role-pill-d">VPS fleet, Docker, Nginx, Tailscale</div>
+      </a>
+      <a href="telegram.html" class="role-pill">
+        <div class="role-pill-n">06</div>
+        <div class="role-pill-t">Telegram Bot Dev</div>
+        <div class="role-pill-d">aiogram 3, Telethon, 298 sessions</div>
+      </a>
+      <a href="ux-ui.html" class="role-pill">
+        <div class="role-pill-n">07</div>
+        <div class="role-pill-t">UX/UI Designer</div>
+        <div class="role-pill-d">Design systems, motion, i18n</div>
+      </a>
+      <a href="frontend.html" class="role-pill">
+        <div class="role-pill-n">08</div>
+        <div class="role-pill-t">Frontend Developer</div>
+        <div class="role-pill-d">React, TypeScript, Tailwind, CSS</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="wrap reveal">
+  <div class="about-grid">
+    <div>
+      <h2>I'm Maxim — I build things that <em>run.</em></h2>
+      <p>I'm a software engineer and product builder from <strong>Moldova</strong>. I get genuinely excited about spotting problems that don't have good solutions yet — and then <strong>building them myself</strong>, from the database schema to the deploy pipeline.</p>
+      <p>My work spans the full stack: <strong>Next.js frontends</strong>, <strong>Python backends</strong>, <strong>Telegram bots</strong> with thousands of real interactions, <strong>LLM-powered systems</strong> that make decisions in production, and the <strong>infrastructure layer</strong> that keeps everything running on a self-managed VPS cluster.</p>
+      <p>I think about <em>growth and sustainability from day one</em> — because a product that doesn't reach users isn't really a product. I speak four languages and I'm comfortable operating across Eastern European markets.</p>
+    </div>
+    <div class="langs">
+      <h4>Languages</h4>
+      <div class="lang-row"><span class="lang-name">Ukrainian</span><span class="lang-level">Native</span></div>
+      <div class="lang-row"><span class="lang-name">Russian</span><span class="lang-level">Native</span></div>
+      <div class="lang-row"><span class="lang-name">English</span><span class="lang-level">Fluent</span></div>
+      <div class="lang-row"><span class="lang-name">Romanian</span><span class="lang-level">Conversational</span></div>
     </div>
   </div>
 </section>
 
 <section id="contact" class="wrap reveal">
   <div class="contact-card">
-    <h2>Let's find the <em>right</em> role.</h2>
-    <p>Hiring for a position that doesn't have a neat page above? Chances are I've done something adjacent. Let's talk.</p>
+    <h2>Let's build something <em>real.</em></h2>
+    <p>Looking for an engineer who can take an idea from whiteboard to production — and keep it running? I'm open to full-time roles, contract work, and ambitious collaborations.</p>
     <div class="contact-links">
       <a href="mailto:hello@findlyten.is-a.dev" class="c-primary">Email me</a>
       <a href="https://t.me/findlyten" class="c-secondary">Telegram</a>
@@ -294,14 +426,10 @@
 </section>
 
 <script>
-  // Reveal on scroll
   const io = new IntersectionObserver((entries) => {
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } });
   }, { threshold: 0.12 });
-  document.querySelectorAll('.reveal').forEach((el, i) => {
-    el.style.transitionDelay = (i * 0.05) + 's';
-    io.observe(el);
-  });
+  document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (i * 0.05) + 's'; io.observe(el); });
 </script>
 
 </body>

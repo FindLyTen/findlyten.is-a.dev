@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Maxim Smirnov — Software Engineer & Product Builder</title>
-  <meta name="description" content="Software engineer and product builder from Moldova. Shipped production platforms on Next.js, Python backends, Telegram bots, and the infrastructure that runs them.">
+  <meta name="description" content="Software engineer and product builder from Moldova. Shipped production platforms on Next.js, Python backends, and the infrastructure that runs them.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -15,7 +15,6 @@
       --g0:#ffffff; --g1:#f7f7f5; --g2:#eeeeed; --g3:#dededd;
       --g4:#ababaa; --g5:#606060; --g6:#282826; --g7:#0f0f0e;
       --green:#18c952; --green-d:#12a340; --green-pale:#e6f9ed;
-      --blue:#3b82f6; --blue-pale:#eff6ff;
       --ease-out:cubic-bezier(0.16,1,0.3,1);
       --ease-spring:cubic-bezier(0.34,1.56,0.64,1);
     }
@@ -38,7 +37,7 @@
     .wrap { max-width:1140px; margin:0 auto; padding:0 40px; }
 
     /* HERO */
-    .hero { padding:140px 0 60px; display:grid; grid-template-columns:1fr 340px; gap:64px; align-items:center; }
+    .hero { padding:130px 0 50px; display:grid; grid-template-columns:1fr 420px; gap:72px; align-items:center; }
     .hero-eyebrow { font-size:14px; font-weight:600; color:var(--green-d); letter-spacing:0.04em; margin-bottom:18px; opacity:0; animation:fadeUp .6s var(--ease-out) .05s forwards; }
     .hero h1 {
       font-size:clamp(46px,5.8vw,80px); font-weight:700; line-height:1.0;
@@ -53,8 +52,10 @@
     .btn-d:hover { background:var(--g6); transform:translateY(-1px); }
     .btn-l { border:1.5px solid var(--g3); color:var(--g6); font-size:15px; font-weight:500; padding:13px 24px; border-radius:8px; text-decoration:none; transition:border-color .2s, background .2s; }
     .btn-l:hover { border-color:var(--g4); background:var(--g1); }
-    .hero-photo { aspect-ratio:3/4; border-radius:16px; overflow:hidden; background:var(--g2); opacity:0; animation:fadeUp .8s var(--ease-out) .3s forwards; box-shadow:0 20px 60px rgba(0,0,0,0.08); }
-    .hero-photo img { width:100%; height:100%; object-fit:cover; }
+
+    /* PHOTO — no background, full bleed, native 2:3 aspect */
+    .hero-photo { aspect-ratio:2/3; border-radius:18px; overflow:hidden; opacity:0; animation:fadeUp .8s var(--ease-out) .3s forwards; box-shadow:0 30px 80px rgba(0,0,0,0.12), 0 0 0 1px rgba(0,0,0,0.04); }
+    .hero-photo img { width:100%; height:100%; object-fit:cover; display:block; }
 
     /* STATS BAR */
     .stats { display:grid; grid-template-columns:repeat(4,1fr); border:1.5px solid rgba(24,201,82,0.4); border-radius:14px; overflow:hidden; margin:50px 0 100px; box-shadow:0 0 28px rgba(24,201,82,0.10); opacity:0; animation:fadeUp .6s var(--ease-out) .5s forwards; }
@@ -91,6 +92,14 @@
     .work-card:hover .work-link svg { transform:translateX(4px); color:var(--green); }
     .work-live { font-size:12px; color:var(--green-d); font-weight:600; display:inline-flex; align-items:center; gap:5px; }
     .work-live::before { content:''; width:6px; height:6px; border-radius:50%; background:var(--green); box-shadow:0 0 6px var(--green); }
+
+    /* EXPERIENCE */
+    .exp-row { display:grid; grid-template-columns:160px 1fr; gap:32px; padding:28px 0; border-bottom:1px solid var(--g2); }
+    .exp-row:last-child { border-bottom:none; }
+    .exp-when { font-size:14px; color:var(--g4); font-weight:500; }
+    .exp-role { font-size:19px; font-weight:700; color:var(--g7); letter-spacing:-0.02em; margin-bottom:3px; }
+    .exp-co { font-size:14px; color:var(--green-d); font-weight:600; margin-bottom:10px; }
+    .exp-desc { font-size:15px; color:var(--g5); line-height:1.7; font-weight:300; }
 
     /* CAPABILITIES */
     .caps { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
@@ -147,9 +156,9 @@
     .reveal { opacity:0; transform:translateY(24px); transition:opacity .7s var(--ease-out), transform .7s var(--ease-out); }
     .reveal.on { opacity:1; transform:translateY(0); }
 
-    @media (max-width:980px) {
+    @media (max-width:1040px) {
       .hero { grid-template-columns:1fr; padding:120px 0 40px; }
-      .hero-photo { max-width:300px; }
+      .hero-photo { max-width:380px; }
       .stats { grid-template-columns:1fr 1fr; }
       .stat:nth-child(2) { border-right:none; }
       .stat:nth-child(1), .stat:nth-child(2) { border-bottom:1.5px solid rgba(24,201,82,0.22); }
@@ -157,6 +166,7 @@
       .caps { grid-template-columns:1fr 1fr; }
       .role-list { grid-template-columns:1fr 1fr; }
       .about-grid { grid-template-columns:1fr; gap:40px; }
+      .exp-row { grid-template-columns:1fr; gap:8px; }
     }
     @media (max-width:600px) {
       .wrap { padding:0 24px; }
@@ -179,6 +189,7 @@
     <span class="nav-status">Open to work</span>
     <ul class="nav-links">
       <li><a href="#work">Work</a></li>
+      <li><a href="#experience">Experience</a></li>
       <li><a href="#caps">Capabilities</a></li>
       <li><a href="#about">About</a></li>
     </ul>
@@ -189,8 +200,8 @@
 <header class="hero wrap">
   <div>
     <div class="hero-eyebrow">Software Engineer · Moldova · Remote</div>
-    <h1>I ship products end-to-end — <em>frontend, backend, bots, infrastructure.</em></h1>
-    <p class="hero-sub">I'm a software engineer who builds things that actually run. Two products I founded are <strong>live with real users</strong> — a Next.js marketplace and a multilingual digital agency. I also run <strong>13 production services</strong> on a self-managed VPS fleet: Telegram bots, FastAPI services, an LLM-powered analysis system, and the DevOps layer that keeps it all up.</p>
+    <h1>I ship products end-to-end — <em>frontend, backend, infrastructure.</em></h1>
+    <p class="hero-sub">I'm a software engineer who builds things that actually run. I founded and shipped two production platforms — a <strong>Next.js marketplace</strong> with PostgreSQL and PayPal, and a <strong>multilingual digital agency</strong> with a custom 4-language i18n system. I work across the full stack: React frontends, Python backends, LLM integrations, and the infrastructure layer that keeps everything running.</p>
     <div class="hero-cta">
       <a href="Maxim_Smirnov_Resume.pdf" class="btn-d">Resume PDF <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></a>
       <a href="#work" class="btn-l">See what I've built</a>
@@ -202,9 +213,9 @@
 <div class="wrap">
   <div class="stats">
     <div class="stat"><div class="stat-n">2</div><div class="stat-l">Live products founded solo</div></div>
-    <div class="stat"><div class="stat-n">13</div><div class="stat-l">Services in production</div></div>
-    <div class="stat"><div class="stat-n">6<span class="g">+</span></div><div class="stat-l">Telegram bots shipped</div></div>
-    <div class="stat"><div class="stat-n">4</div><div class="stat-l">Spoken languages</div></div>
+    <div class="stat"><div class="stat-n">4</div><div class="stat-l">Languages spoken</div></div>
+    <div class="stat"><div class="stat-n">12<span class="g">+</span></div><div class="stat-l">Technologies in production</div></div>
+    <div class="stat"><div class="stat-n">99.9<span class="g">%</span></div><div class="stat-l">Uptime on shipped products</div></div>
   </div>
 </div>
 
@@ -213,7 +224,7 @@
     <div class="s-head">
       <div class="s-eyebrow">Selected work</div>
       <h2 class="s-title">Things I've <em>actually shipped.</em></h2>
-      <p class="s-lead">Not tutorials. Not redesigns. Live platforms and services with real users and real infrastructure I built and operate myself.</p>
+      <p class="s-lead">Live platforms with real users — not tutorials, not redesigns. Each started from identifying an empty niche and ended with production infrastructure I built and operate.</p>
     </div>
     <div class="work-grid">
 
@@ -231,7 +242,7 @@
       <a href="van7.html" class="work-card">
         <span class="work-cat">Digital Agency</span>
         <h3 class="work-title">VAN7 Moldova</h3>
-        <p class="work-desc">Built Moldova's first dedicated digital agency site from scratch — a custom internationalisation system supporting 4 languages (EN/RU/RO/UK) with no framework. 34+ services across 6 categories, animated hero with word carousel, marquee ticker, cursor spotlight effect, sticky navbar with backdrop blur, and per-language directory routing.</p>
+        <p class="work-desc">Built Moldova's first dedicated digital agency site from scratch — a custom internationalisation system supporting 4 languages (EN/RU/RO/UK) with no framework. 34+ services across 6 categories, animated hero with word carousel, marquee ticker, cursor spotlight effect, sticky navbar with backdrop blur, and per-language directory routing with auto-detection.</p>
         <div class="work-tech"><span>HTML5</span><span>CSS Grid/Flexbox</span><span>Vanilla JS ES6+</span><span>Custom i18n</span><span>Nginx</span><span>Cloudflare CDN</span></div>
         <div class="work-foot">
           <span class="work-live">Live · van7-moldova.com</span>
@@ -239,51 +250,36 @@
         </div>
       </a>
 
-      <div class="work-card">
-        <span class="work-cat">Production Bots</span>
-        <h3 class="work-title">Telegram Bot Fleet</h3>
-        <p class="work-desc">Six Telegram bots running as systemd services, handling real users daily. Built on aiogram 3.x (async) and Telethon (managing 298 live sessions). Use cases span media downloading, leak detection, catalog-to-channel syndication, promotional campaigns, and discount aggregation — each with its own SQLite state and background workers.</p>
-        <div class="work-tech"><span>aiogram 3</span><span>Telethon</span><span>Python asyncio</span><span>SQLite</span><span>systemd</span></div>
-        <div class="work-foot">
-          <span class="work-live">6 services · 24/7 uptime</span>
-          <span class="work-link">See backend profile <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
-        </div>
-      </div>
-
-      <div class="work-card">
-        <span class="work-cat">AI System</span>
-        <h3 class="work-title">LLM-Powered Analysis Pipeline</h3>
-        <p class="work-desc">Production system integrating Claude and Groq APIs for real-time market analysis. Augmented with an ML layer (scikit-learn, xgboost) that retrains on live outcomes via a self-learning loop persisted to SQLite and JSON state. Includes signal tracking, knowledge feeders, and a training data generator that turns operational history into datasets.</p>
-        <div class="work-tech"><span>Claude API</span><span>Groq</span><span>scikit-learn</span><span>xgboost</span><span>pandas</span><span>SQLite</span></div>
-        <div class="work-foot">
-          <span class="work-live">Live · self-learning loop</span>
-          <span class="work-link">See AI builder profile <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
-        </div>
-      </div>
-
-      <div class="work-card">
-        <span class="work-cat">Internal Platform</span>
-        <h3 class="work-title">VPS Operations Dashboard</h3>
-        <p class="work-desc">Custom FastAPI dashboard for managing a 2-VPS cluster connected over a Tailscale mesh. Live service control via subprocess with a security whitelist, real-time system metrics via psutil, multi-server orchestration, ANSI log parsing, and a CORS-locked web UI. Replaces half a dozen manual SSH sessions.</p>
-        <div class="work-tech"><span>FastAPI</span><span>psutil</span><span>subprocess</span><span>Tailscale</span><span>CORS</span></div>
-        <div class="work-foot">
-          <span class="work-live">Internal · runs 13 services</span>
-          <span class="work-link">See DevOps profile <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
-        </div>
-      </div>
-
-      <div class="work-card">
-        <span class="work-cat">Web Catalog</span>
-        <h3 class="work-title">Marabqa Jobs Catalog</h3>
-        <p class="work-desc">A pure HTML/CSS/JS job board catalog with a Flask API backend — no framework, no build step. 34 country categories, 122 indexed sites, visit tracking via localStorage, animated cards, dark-blue design system, flag auto-detection from country names, and a tagging system for site types. Self-designed and shipped.</p>
-        <div class="work-tech"><span>Vanilla JS</span><span>Flask</span><span>CSS design system</span><span>localStorage</span><span>Nginx</span></div>
-        <div class="work-foot">
-          <span class="work-live">Live · Tailscale-gated</span>
-          <span class="work-link">See UX/UI profile <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
-        </div>
-      </div>
-
     </div>
+  </div>
+</section>
+
+<section id="experience" class="reveal">
+  <div class="wrap">
+    <div class="s-head">
+      <div class="s-eyebrow">Professional experience</div>
+      <h2 class="s-title">Work history.</h2>
+      <p class="s-lead">Beyond my own products — professional roles and collaborations.</p>
+    </div>
+
+    <div class="exp-row">
+      <div class="exp-when">2026 · 3 months</div>
+      <div>
+        <div class="exp-role">Content Writer & Junior Editor</div>
+        <div class="exp-co">ITC.ua · Tech Media</div>
+        <p class="exp-desc">Covered daily technology news across AI, gadgets, research, and digital innovation for one of Ukraine's leading tech publications. Managed the full content lifecycle in WordPress CMS — research, writing, publishing, and SEO. Delivered consistently under daily editorial deadlines, including weekends.</p>
+      </div>
+    </div>
+
+    <div class="exp-row">
+      <div class="exp-when">2023 – 2024</div>
+      <div>
+        <div class="exp-role">Project Lead — GRYN Ukraine Youth Action Fund</div>
+        <div class="exp-co">Women's Refugee Commission · Norwegian Refugee Council</div>
+        <p class="exp-desc">Led and managed the implementation of a community project under an international grant programme supporting youth-led initiatives. Coordinated the English Clubs "Mimosa" project providing accessible English language learning to underserved communities. Responsible for fund management, project planning, team coordination, and reporting to international stakeholders.</p>
+      </div>
+    </div>
+
   </div>
 </section>
 
@@ -291,7 +287,7 @@
   <div class="wrap">
     <div class="s-head">
       <div class="s-eyebrow">Capabilities</div>
-      <h2 class="s-title">What I actually do.</h2>
+      <h2 class="s-title">What I work with.</h2>
       <p class="s-lead">Six concrete areas where I have shipped real code into production. No padding, no buzzwords I can't defend in an interview.</p>
     </div>
     <div class="caps">
@@ -306,28 +302,28 @@
       <div class="cap">
         <div class="cap-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
         <h3>Backend & APIs</h3>
-        <p>Async Python services in production, REST APIs, database design.</p>
+        <p>Async Python services, REST APIs, database design, payment integration.</p>
         <div class="cap-tags"><span>Python</span><span>FastAPI</span><span>Flask</span><span>PostgreSQL</span><span>SQLite</span><span>asyncio</span></div>
       </div>
 
       <div class="cap">
         <div class="cap-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg></div>
         <h3>DevOps & Infra</h3>
-        <p>Self-managed VPS fleet, Docker, Nginx, systemd, Tailscale, backups.</p>
+        <p>Self-managed VPS deployments, Docker, Nginx, systemd, mesh networking.</p>
         <div class="cap-tags"><span>Linux</span><span>Docker</span><span>Nginx</span><span>systemd</span><span>Tailscale</span><span>rclone</span></div>
       </div>
 
       <div class="cap">
         <div class="cap-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><path d="M3.27 6.96L12 12l8.73-5.04M12 22.08V12"/></svg></div>
         <h3>AI & Automation</h3>
-        <p>LLM integrations (Claude, Groq), ML pipelines, agent workflows.</p>
-        <div class="cap-tags"><span>Claude API</span><span>Groq</span><span>scikit-learn</span><span>xgboost</span><span>MCP</span></div>
+        <p>LLM API integrations, ML pipelines with self-learning loops, agent workflows.</p>
+        <div class="cap-tags"><span>LLM APIs</span><span>scikit-learn</span><span>xgboost</span><span>pandas</span><span>MCP</span><span>Prompt eng</span></div>
       </div>
 
       <div class="cap">
         <div class="cap-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg></div>
         <h3>Bots & Integrations</h3>
-        <p>Six Telegram bots in production, plus scrapers and API integrations.</p>
+        <p>Telegram bot development, async automation, third-party API integration.</p>
         <div class="cap-tags"><span>aiogram</span><span>Telethon</span><span>BeautifulSoup</span><span>lxml</span><span>httpx</span></div>
       </div>
 
@@ -358,7 +354,7 @@
       <a href="backend.html" class="role-pill">
         <div class="role-pill-n">02</div>
         <div class="role-pill-t">Backend / Python</div>
-        <div class="role-pill-d">FastAPI, Flask, asyncio, 6+ bots</div>
+        <div class="role-pill-d">FastAPI, Flask, asyncio, Postgres</div>
       </a>
       <a href="fullstack.html" class="role-pill">
         <div class="role-pill-n">03</div>
@@ -378,7 +374,7 @@
       <a href="telegram.html" class="role-pill">
         <div class="role-pill-n">06</div>
         <div class="role-pill-t">Telegram Bot Dev</div>
-        <div class="role-pill-d">aiogram 3, Telethon, 298 sessions</div>
+        <div class="role-pill-d">aiogram 3, Telethon, async</div>
       </a>
       <a href="ux-ui.html" class="role-pill">
         <div class="role-pill-n">07</div>
@@ -399,7 +395,7 @@
     <div>
       <h2>I'm Maxim — I build things that <em>run.</em></h2>
       <p>I'm a software engineer and product builder from <strong>Moldova</strong>. I get genuinely excited about spotting problems that don't have good solutions yet — and then <strong>building them myself</strong>, from the database schema to the deploy pipeline.</p>
-      <p>My work spans the full stack: <strong>Next.js frontends</strong>, <strong>Python backends</strong>, <strong>Telegram bots</strong> with thousands of real interactions, <strong>LLM-powered systems</strong> that make decisions in production, and the <strong>infrastructure layer</strong> that keeps everything running on a self-managed VPS cluster.</p>
+      <p>My work spans the full stack: <strong>Next.js frontends</strong>, <strong>Python backends</strong>, <strong>LLM-powered systems</strong> that make real decisions in production, and the <strong>infrastructure layer</strong> that keeps everything running.</p>
       <p>I think about <em>growth and sustainability from day one</em> — because a product that doesn't reach users isn't really a product. I speak four languages and I'm comfortable operating across Eastern European markets.</p>
     </div>
     <div class="langs">

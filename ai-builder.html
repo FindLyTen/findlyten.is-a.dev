@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maxim Smirnov — AI-Native Builder</title>
+  <meta name="description" content="AI-native builder. I direct AI coding agents (opencode, Claude Code style) to ship products end-to-end — product decisions are mine, execution is AI-assisted.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23ffffff'/><circle cx='16' cy='16' r='10' fill='%2318c952'/></svg>">
+  <style>
+    *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+    :root { --g0:#fff; --g1:#f7f7f5; --g2:#eeeeed; --g3:#dededd; --g4:#ababaa; --g5:#606060; --g6:#282826; --g7:#0f0f0e; --green:#18c952; --green-d:#12a340; --green-pale:#e6f9ed; --ease-out:cubic-bezier(0.16,1,0.3,1); }
+    html { scroll-behavior:smooth; }
+    body { font-family:'Space Grotesk',system-ui,sans-serif; background:var(--g0); color:var(--g7); font-size:17px; line-height:1.6; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+    nav { position:fixed; top:0; left:0; right:0; z-index:100; height:58px; }
+    nav::before { content:''; position:absolute; inset:0; background:rgba(255,255,255,0.88); backdrop-filter:blur(18px) saturate(160%); -webkit-backdrop-filter:blur(18px) saturate(160%); border-bottom:1px solid var(--g2); z-index:-1; }
+    .nav-inner { max-width:1100px; margin:0 auto; padding:0 40px; height:100%; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .nav-back { display:inline-flex; align-items:center; gap:8px; font-size:15px; font-weight:500; color:var(--g5); text-decoration:none; transition:color .2s; }
+    .nav-back:hover { color:var(--g7); }
+    .nav-name { font-size:15px; font-weight:600; color:var(--g5); }
+    .nav-name strong { color:var(--g7); }
+    .nav-hire { background:var(--g7); color:#fff; font-size:14px; font-weight:600; padding:8px 18px; border-radius:8px; text-decoration:none; transition:background .2s, transform .15s; }
+    .nav-hire:hover { background:var(--g6); transform:translateY(-1px); }
+    .wrap { max-width:1100px; margin:0 auto; padding:0 40px; }
+    .hero { padding:130px 0 50px; display:grid; grid-template-columns:1fr 380px; gap:64px; align-items:center; }
+    .hero h1 { font-size:clamp(40px,5vw,68px); font-weight:700; line-height:1.05; letter-spacing:-0.04em; margin-bottom:24px; opacity:0; animation:fadeUp .8s var(--ease-out) .12s forwards; }
+    .hero h1 em { font-family:'Instrument Serif',serif; font-style:italic; font-weight:400; color:var(--green); }
+    .hero-sub { font-size:18px; font-weight:300; color:var(--g5); line-height:1.7; max-width:540px; margin-bottom:32px; opacity:0; animation:fadeUp .7s var(--ease-out) .24s forwards; }
+    .hero-sub strong { color:var(--g7); font-weight:600; }
+    .hero-cta { display:flex; gap:10px; flex-wrap:wrap; opacity:0; animation:fadeUp .6s var(--ease-out) .36s forwards; }
+    .btn-d { background:var(--g7); color:#fff; font-size:15px; font-weight:600; padding:13px 24px; border-radius:8px; text-decoration:none; transition:background .2s, transform .15s; display:inline-flex; align-items:center; gap:8px; }
+    .btn-d:hover { background:var(--g6); transform:translateY(-1px); }
+    .btn-l { border:1.5px solid var(--g3); color:var(--g6); font-size:15px; font-weight:500; padding:13px 24px; border-radius:8px; text-decoration:none; transition:border-color .2s, background .2s; }
+    .btn-l:hover { border-color:var(--g4); background:var(--g1); }
+    .hero-art { aspect-ratio:8/10.5; border-radius:18px; overflow:hidden; opacity:0; animation:fadeUp .8s var(--ease-out) .3s forwards; box-shadow:0 30px 80px rgba(0,0,0,0.14), 0 0 0 1px rgba(0,0,0,0.06); }
+    .hero-art svg { width:100%; height:100%; display:block; }
+    .metrics { display:grid; grid-template-columns:repeat(4,1fr); border:1.5px solid rgba(24,201,82,0.4); border-radius:14px; overflow:hidden; margin:30px 0 80px; box-shadow:0 0 28px rgba(24,201,82,0.10); }
+    .metric { padding:24px 26px; border-right:1.5px solid rgba(24,201,82,0.22); }
+    .metric:last-child { border-right:none; }
+    .metric-n { font-size:36px; font-weight:700; letter-spacing:-0.04em; color:var(--g7); line-height:1; margin-bottom:5px; }
+    .metric-n .g { color:var(--green); }
+    .metric-l { font-size:13px; color:var(--g4); font-weight:500; line-height:1.4; }
+    section { padding:80px 0; }
+    .s-head { margin-bottom:44px; max-width:680px; }
+    .s-title { font-size:clamp(30px,3.6vw,48px); font-weight:700; letter-spacing:-0.04em; line-height:1.05; margin-bottom:14px; }
+    .s-title em { font-family:'Instrument Serif',serif; font-style:italic; font-weight:400; color:var(--green); }
+    .s-lead { font-size:18px; font-weight:300; color:var(--g5); line-height:1.7; }
+    #work { background:var(--g1); }
+    .work-card { background:var(--g0); border:1.5px solid var(--g3); border-radius:16px; padding:32px; margin-bottom:14px; text-decoration:none; color:inherit; transition:border-color .3s, transform .3s var(--ease-out), box-shadow .3s; }
+    .work-card:hover { border-color:rgba(24,201,82,0.5); transform:translateY(-3px); box-shadow:0 12px 36px rgba(0,0,0,0.06); }
+    .work-title { font-size:22px; font-weight:700; letter-spacing:-0.025em; color:var(--g7); line-height:1.15; margin-bottom:8px; }
+    .work-desc { font-size:15px; color:var(--g5); line-height:1.65; font-weight:300; margin-bottom:14px; }
+    .work-desc strong { color:var(--g7); }
+    .work-tech { display:flex; flex-wrap:wrap; gap:5px; }
+    .work-tech span { font-size:11px; color:var(--g5); background:var(--g1); border:1px solid var(--g2); padding:3px 8px; border-radius:5px; font-weight:500; }
+    .caps { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .cap { padding:28px 26px; background:var(--g1); border-radius:12px; border:1px solid var(--g2); }
+    .cap h3 { font-size:17px; font-weight:700; color:var(--g7); margin-bottom:10px; letter-spacing:-0.02em; }
+    .cap p { font-size:14px; color:var(--g5); line-height:1.6; font-weight:300; margin-bottom:10px; }
+    .cap-list { list-style:none; }
+    .cap-list li { font-size:14px; color:var(--g5); padding:5px 0 5px 22px; position:relative; font-weight:400; }
+    .cap-list li::before { content:''; position:absolute; left:0; top:13px; width:8px; height:8px; border-radius:50%; background:var(--green); }
+    #stack { background:var(--g7); color:#fff; }
+    #stack .s-title { color:#fff; }
+    #stack .s-lead { color:rgba(255,255,255,0.65); }
+    .stack-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:32px; }
+    .stack-col h4 { font-size:13px; font-weight:700; color:var(--green); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:14px; }
+    .stack-tags { display:flex; flex-wrap:wrap; gap:6px; }
+    .stack-tags span { font-size:13px; padding:6px 12px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); border-radius:6px; color:rgba(255,255,255,0.85); font-weight:500; }
+    #contact { padding:100px 0; }
+    .contact-card { background:var(--g7); color:#fff; border-radius:20px; padding:60px 48px; text-align:center; position:relative; overflow:hidden; }
+    .contact-card::before { content:''; position:absolute; inset:0; background:radial-gradient(circle at 50% 0%,rgba(24,201,82,0.18) 0%,transparent 60%); pointer-events:none; }
+    .contact-card h2 { font-size:clamp(28px,3.4vw,44px); font-weight:700; letter-spacing:-0.04em; line-height:1.1; margin-bottom:14px; position:relative; }
+    .contact-card h2 em { font-family:'Instrument Serif',serif; font-style:italic; font-weight:400; color:var(--green); }
+    .contact-card p { font-size:16px; color:rgba(255,255,255,0.7); font-weight:300; max-width:480px; margin:0 auto 28px; position:relative; }
+    .contact-links { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; position:relative; }
+    .contact-links a { display:inline-flex; align-items:center; gap:7px; font-size:14px; font-weight:600; padding:12px 22px; border-radius:9px; text-decoration:none; transition:transform .15s, background .2s; }
+    .contact-links a:hover { transform:translateY(-2px); }
+    .c-primary { background:var(--green); color:#fff; }
+    .c-primary:hover { background:var(--green-d); }
+    .c-secondary { background:rgba(255,255,255,0.08); color:#fff; border:1px solid rgba(255,255,255,0.12); }
+    .c-secondary:hover { background:rgba(255,255,255,0.14); }
+    @keyframes fadeUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+    .reveal { opacity:0; transform:translateY(24px); transition:opacity .7s var(--ease-out), transform .7s var(--ease-out); }
+    .reveal.on { opacity:1; transform:translateY(0); }
+    @media (max-width:980px) { .hero { grid-template-columns:1fr; padding:110px 0 40px; } .hero-art { max-width:300px; } .metrics { grid-template-columns:1fr 1fr; } .metric:nth-child(2) { border-right:none; } .metric:nth-child(1), .metric:nth-child(2) { border-bottom:1.5px solid rgba(24,201,82,0.22); } .caps { grid-template-columns:1fr; } .stack-grid { grid-template-columns:1fr; } }
+    @media (max-width:600px) { .wrap { padding:0 24px; } .nav-inner { padding:0 24px; } .metrics { grid-template-columns:1fr; } .metric { border-right:none !important; border-bottom:1.5px solid rgba(24,201,82,0.22); } .metric:last-child { border-bottom:none; } }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-back"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> All roles</a>
+    <div class="nav-name"><strong>Maxim Smirnov</strong> · AI-Native Builder</div>
+    <a href="#contact" class="nav-hire">Hire</a>
+  </div>
+</nav>
+
+<header class="hero wrap">
+  <div>
+    <h1>I direct AI dev agents to ship products <em>solo</em> — at founder speed.</h1>
+    <p class="hero-sub">I don't write production code by hand, and I won't pretend otherwise. What I do is <strong>direct AI coding agents (opencode / Claude Code style) end-to-end</strong>: from product concept and architectural decisions, through directing the build, to deployment on my own VPS. The product decisions, the what and the why, are entirely mine. Two products I founded are live with real users — built this way.</p>
+    <div class="hero-cta">
+      <a href="Maxim_Smirnov_Resume.pdf" class="btn-d">Resume PDF <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></a>
+      <a href="#work" class="btn-l">See shipped work</a>
+    </div>
+  </div>
+  <div class="hero-art">
+    <svg viewBox="0 0 320 420" xmlns="http://www.w3.org/2000/svg" fill="none">
+      <defs><linearGradient id="aibg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#18c952" stop-opacity="0.16"/><stop offset="1" stop-color="#18c952" stop-opacity="0"/></linearGradient></defs>
+      <rect width="320" height="420" fill="#0f0f0e"/>
+      <rect width="320" height="420" fill="url(#aibg)"/>
+      <text x="24" y="36" font-family="Helvetica" font-size="8" fill="#606060" letter-spacing="0.1em" font-weight="600">AI-NATIVE</text>
+      <text x="24" y="48" font-family="Helvetica" font-size="8" fill="#18c952" letter-spacing="0.1em" font-weight="600">BUILDER</text>
+      <!-- neural network -->
+      <line x1="80" y1="120" x2="160" y2="200" stroke="#18c952" stroke-width="1" stroke-opacity="0.35"/>
+      <line x1="80" y1="200" x2="160" y2="200" stroke="#18c952" stroke-width="1" stroke-opacity="0.35"/>
+      <line x1="80" y1="280" x2="160" y2="200" stroke="#18c952" stroke-width="1" stroke-opacity="0.35"/>
+      <line x1="160" y1="200" x2="240" y2="140" stroke="#18c952" stroke-width="1" stroke-opacity="0.55"/>
+      <line x1="160" y1="200" x2="240" y2="260" stroke="#18c952" stroke-width="1" stroke-opacity="0.55"/>
+      <line x1="80" y1="120" x2="160" y2="280" stroke="#fff" stroke-width="1" stroke-opacity="0.1"/>
+      <line x1="80" y1="280" x2="160" y2="120" stroke="#fff" stroke-width="1" stroke-opacity="0.1"/>
+      <circle cx="80" cy="120" r="11" fill="#0f0f0e" stroke="#18c952" stroke-width="1.5"/>
+      <circle cx="80" cy="200" r="11" fill="#0f0f0e" stroke="#18c952" stroke-width="1.5"/>
+      <circle cx="80" cy="280" r="11" fill="#0f0f0e" stroke="#18c952" stroke-width="1.5"/>
+      <circle cx="160" cy="200" r="16" fill="#18c952" fill-opacity="0.18" stroke="#18c952" stroke-width="2"/>
+      <circle cx="240" cy="140" r="11" fill="#18c952" fill-opacity="0.55"/>
+      <circle cx="240" cy="260" r="11" fill="#18c952" fill-opacity="0.55"/>
+      <text x="160" y="205" font-family="Georgia,serif" font-size="10" font-style="italic" fill="#18c952" text-anchor="middle">LLM</text>
+      <text x="296" y="396" font-family="Helvetica" font-size="8" fill="#606060" letter-spacing="0.1em" text-anchor="end">/ai-builder</text>
+    </svg>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="metrics">
+    <div class="metric"><div class="metric-n">2</div><div class="metric-l">Live products built this way</div></div>
+    <div class="metric"><div class="metric-n">100<span class="g">+</span></div><div class="metric-l">Users on AI-assisted products</div></div>
+    <div class="metric"><div class="metric-n">Solo</div><div class="metric-l">No engineering team needed</div></div>
+    <div class="metric"><div class="metric-n">VPS</div><div class="metric-l">Self-deployed via SSH</div></div>
+  </div>
+</div>
+
+<section id="work" class="reveal">
+  <div class="wrap">
+    <div class="s-head">
+      <h2 class="s-title">AI-assisted products I've <em>shipped.</em></h2>
+      <p class="s-lead">Not notebook demos — real live products, directed and shipped with AI coding agents under my control.</p>
+    </div>
+
+    <a href="freelance.html" class="work-card">
+      <h3 class="work-title">Freelance Moldova — Marketplace, AI-built solo</h3>
+      <p class="work-desc">Directed AI coding agents to build a full production marketplace — multilingual UX, merchant payment integration, monetisation model — while owning every product decision: what to build, who for, how to monetise, and how to deploy. Reached 100+ organic users, top of Google for the niche. <strong>This is the AI-native building model in practice: one founder, AI tools, shipped product.</strong></p>
+      <div class="work-tech"><span>AI coding agents (opencode/Claude Code)</span><span>Product direction</span><span>VPS deployment via SSH</span><span>Multilingual product</span><span>Monetisation design</span></div>
+    </a>
+
+    <a href="van7.html" class="work-card">
+      <h3 class="work-title">VAN7 Moldova — Multilingual agency site, AI-built</h3>
+      <p class="work-desc">Directed AI agents to build a 4-language web presence for a Moldovan digital agency — brand identity, service taxonomy, content positioning. Demonstrates the workflow at scale: clear product spec → AI-assisted execution → live deployment → organic acquisition.</p>
+      <div class="work-tech"><span>AI coding agents</span><span>Brand & content strategy</span><span>Multilingual product</span><span>Self-deployed</span></div>
+    </a>
+  </div>
+</section>
+
+<section id="caps" class="reveal">
+  <div class="wrap">
+    <div class="s-head">
+      <h2 class="s-title">What I work <em>with.</em></h2>
+      <p class="s-lead">The AI-native builder stack — what I actually do, day to day.</p>
+    </div>
+    <div class="caps">
+      <div class="cap">
+        <h3>Directing AI agents</h3>
+        <p>Working with coding-agent tools (opencode, Claude Code style) to ship production software.</p>
+        <ul class="cap-list">
+          <li>Spec & architecture decisions</li>
+          <li>Breaking down features for agents</li>
+          <li>Reviewing agent output</li>
+          <li>Debugging with agent assistance</li>
+        </ul>
+      </div>
+      <div class="cap">
+        <h3>Product ownership</h3>
+        <p>What AI can't decide: what to build and why.</p>
+        <ul class="cap-list">
+          <li>User & market research</li>
+          <li>Feature prioritisation</li>
+          <li>Monetisation design</li>
+          <li>UX & navigation decisions</li>
+        </ul>
+      </div>
+      <div class="cap">
+        <h3>Deployment & ops</h3>
+        <p>Taking agent-built code to live, and keeping it there.</p>
+        <ul class="cap-list">
+          <li>VPS deployment via SSH</li>
+          <li>Domain & DNS setup</li>
+          <li>Basic Linux operation</li>
+          <li>Iteration cycles on live product</li>
+        </ul>
+      </div>
+      <div class="cap">
+        <h3>Iteration speed</h3>
+        <p>What "AI-native" really means — shorter loops, faster learning.</p>
+        <ul class="cap-list">
+          <li>Idea → live in days, not quarters</li>
+          <li>Rapid prototyping with agents</li>
+          <li>Continuous product evolution</li>
+          <li>Founder-only velocity</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="stack" class="reveal">
+  <div class="wrap">
+    <div class="s-head">
+      <h2 class="s-title">Stack.</h2>
+      <p class="s-lead">What I actually use, day to day.</p>
+    </div>
+    <div class="stack-grid">
+      <div class="stack-col">
+        <h4>AI Tools</h4>
+        <div class="stack-tags"><span>opencode</span><span>Claude Code</span><span>AI coding agents</span><span>Modern dev tools</span></div>
+      </div>
+      <div class="stack-col">
+        <h4>Deployment</h4>
+        <div class="stack-tags"><span>VPS via SSH</span><span>Domain & DNS</span><span>Cloudflare</span><span>Linux command line</span></div>
+      </div>
+      <div class="stack-col">
+        <h4>Product</h4>
+        <div class="stack-tags"><span>Spec writing</span><span>Architecture decisions</span><span>Monetisation</span><span>Multilingual UX</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="wrap reveal">
+  <div class="contact-card">
+    <h2>AI-native ops role? <em>Let's talk.</em></h2>
+    <p>If you're hiring for a role that uses AI tools to ship and operate products — not a senior engineering role — I'm a strong fit. I've done exactly this, end to end, twice.</p>
+    <div class="contact-links">
+      <a href="mailto:hello@findlyten.is-a.dev" class="c-primary">Email me</a>
+      <a href="https://t.me/findlyten" class="c-secondary">Telegram</a>
+      <a href="Maxim_Smirnov_Resume.pdf" class="c-secondary">Resume PDF</a>
+    </div>
+  </div>
+</section>
+
+<script>
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (i * 0.05) + 's'; io.observe(el); });
+</script>
+
+</body>
+</html>

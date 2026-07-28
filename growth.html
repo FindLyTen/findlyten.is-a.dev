@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maxim Smirnov — Growth / Content</title>
+  <meta name="description" content="Growth and content. Organic acquisition (100+ users, top of Google), SEO strategy, tech content writing for ITC.ua.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230f0f0e'/><circle cx='16' cy='16' r='10' fill='%2318c952'/></svg>">
+  <style>
+    *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+    :root {
+      --g0:#ffffff; --g1:#f7f7f5; --g2:#eeeeed; --g3:#dededd;
+      --g4:#ababaa; --g5:#606060; --g6:#282826; --g7:#0f0f0e;
+      --green:#18c952; --green-d:#12a340; --green-pale:#e6f9ed;
+      --ease-out:cubic-bezier(0.16,1,0.3,1);
+    }
+    html { scroll-behavior:smooth; }
+    body { font-family:'Space Grotesk',system-ui,sans-serif; background:var(--g0); color:var(--g7); font-size:17px; line-height:1.6; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+
+    nav { position:fixed; top:0; left:0; right:0; z-index:100; height:58px; }
+    nav::before { content:''; position:absolute; inset:0; background:rgba(255,255,255,0.88); backdrop-filter:blur(18px) saturate(160%); -webkit-backdrop-filter:blur(18px) saturate(160%); border-bottom:1px solid var(--g2); z-index:-1; }
+    .nav-inner { max-width:1100px; margin:0 auto; padding:0 40px; height:100%; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .nav-back { display:inline-flex; align-items:center; gap:8px; font-size:15px; font-weight:500; color:var(--g5); text-decoration:none; transition:color .2s; }
+    .nav-back:hover { color:var(--g7); }
+    .nav-name { font-size:15px; font-weight:600; color:var(--g5); }
+    .nav-name strong { color:var(--g7); }
+    .nav-pill { background:var(--green-pale); color:var(--green-d); border:1px solid rgba(24,201,82,0.25); padding:5px 12px; border-radius:100px; font-size:13px; font-weight:600; }
+    .nav-hire { background:var(--g7); color:#fff; font-size:14px; font-weight:600; padding:8px 18px; border-radius:8px; text-decoration:none; transition:background .2s, transform .15s; }
+    .nav-hire:hover { background:var(--g6); transform:translateY(-1px); }
+
+    .wrap { max-width:1100px; margin:0 auto; padding:0 40px; }
+
+    /* HERO */
+    .hero { padding:130px 0 60px; display:grid; grid-template-columns:1fr 320px; gap:60px; align-items:center; }
+    .hero-eyebrow { font-size:13px; font-weight:700; color:var(--green-d); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:18px; opacity:0; animation:fadeUp .6s var(--ease-out) .05s forwards; }
+    .hero h1 { font-size:clamp(44px,5.6vw,76px); font-weight:700; line-height:1.0; letter-spacing:-0.04em; color:var(--g7); margin-bottom:24px; opacity:0; animation:fadeUp .8s var(--ease-out) .12s forwards; }
+    .hero h1 em { font-family:'Instrument Serif',serif; font-style:italic; font-weight:400; color:var(--green); }
+    .hero-sub { font-size:18px; font-weight:300; color:var(--g5); line-height:1.7; max-width:540px; margin-bottom:32px; opacity:0; animation:fadeUp .7s var(--ease-out) .24s forwards; }
+    .hero-sub strong { color:var(--g7); font-weight:600; }
+    .hero-cta { display:flex; gap:10px; flex-wrap:wrap; opacity:0; animation:fadeUp .6s var(--ease-out) .36s forwards; }
+    .btn-d { background:var(--g7); color:#fff; font-size:15px; font-weight:600; padding:13px 24px; border-radius:8px; text-decoration:none; transition:background .2s, transform .15s; display:inline-flex; align-items:center; gap:8px; }
+    .btn-d:hover { background:var(--g6); transform:translateY(-1px); }
+    .btn-l { border:1.5px solid var(--g3); color:var(--g6); font-size:15px; font-weight:500; padding:13px 24px; border-radius:8px; text-decoration:none; transition:border-color .2s, background .2s; }
+    .btn-l:hover { border-color:var(--g4); background:var(--g1); }
+
+    /* HERO ART (SVG illustration instead of photo) */
+    .hero-art { aspect-ratio:8/10.5; border-radius:18px; overflow:hidden; opacity:0; animation:fadeUp .8s var(--ease-out) .3s forwards; box-shadow:0 30px 80px rgba(0,0,0,0.14), 0 0 0 1px rgba(0,0,0,0.06); }
+    .hero-art svg { width:100%; height:100%; display:block; }
+
+    /* METRICS */
+    .metrics { display:grid; grid-template-columns:repeat(4,1fr); gap:0; border:1.5px solid rgba(24,201,82,0.4); border-radius:14px; overflow:hidden; margin:50px 0 100px; box-shadow:0 0 28px rgba(24,201,82,0.12); }
+    .metric { padding:26px 28px; border-right:1.5px solid rgba(24,201,82,0.22); }
+    .metric:last-child { border-right:none; }
+    .metric-n { font-size:38px; font-weight:700; letter-spacing:-0.04em; color:var(--g7); line-height:1; margin-bottom:5px; }
+    .metric-n .g { color:var(--green); }
+    .metric-l { font-size:13px; color:var(--g4); font-weight:500; line-height:1.4; }
+
+    /* SECTION */
+    section { padding:80px 0; }
+    .s-head { margin-bottom:48px; max-width:680px; }
+    .s-eyebrow { font-size:12px; font-weight:700; color:var(--green-d); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:14px; }
+    .s-title { font-size:clamp(30px,3.6vw,48px); font-weight:700; letter-spacing:-0.04em; line-height:1.05; margin-bottom:14px; }
+    .s-lead { font-size:18px; font-weight:300; color:var(--g5); line-height:1.7; }
+
+    /* PROJECTS */
+    #projects { background:var(--g1); }
+    .proj-card { background:var(--g0); border:1.5px solid var(--g3); border-radius:16px; padding:32px; margin-bottom:14px; text-decoration:none; color:inherit; display:grid; grid-template-columns:1fr auto; gap:32px; align-items:center; transition:border-color .3s, transform .3s var(--ease-out), box-shadow .3s; position:relative; overflow:hidden; }
+    .proj-card::before { content:''; position:absolute; inset:0; background:linear-gradient(135deg,rgba(24,201,82,0.05) 0%,transparent 60%); opacity:0; transition:opacity .3s; pointer-events:none; }
+    .proj-card:hover { border-color:rgba(24,201,82,0.45); transform:translateY(-3px); box-shadow:0 12px 36px rgba(0,0,0,0.06); }
+    .proj-card:hover::before { opacity:1; }
+    .proj-card > * { position:relative; }
+    .proj-meta { display:flex; align-items:center; gap:10px; margin-bottom:12px; flex-wrap:wrap; }
+    .proj-type { font-size:11px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--green-d); background:var(--green-pale); padding:4px 10px; border-radius:5px; }
+    .proj-period { font-size:13px; color:var(--g4); font-weight:500; }
+    .proj-title { font-size:26px; font-weight:700; letter-spacing:-0.03em; color:var(--g7); line-height:1.1; margin-bottom:8px; }
+    .proj-desc { font-size:15px; color:var(--g5); line-height:1.65; font-weight:300; max-width:620px; }
+    .proj-stats { display:flex; gap:24px; align-items:center; }
+    .proj-stat { text-align:center; }
+    .proj-stat-n { font-size:28px; font-weight:700; color:var(--g7); letter-spacing:-0.03em; line-height:1; }
+    .proj-stat-n .g { color:var(--green); }
+    .proj-stat-l { font-size:11px; color:var(--g4); font-weight:600; text-transform:uppercase; letter-spacing:0.06em; margin-top:4px; }
+
+    /* CAPABILITIES */
+    .caps { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .cap { padding:28px 26px; background:var(--g1); border-radius:12px; border:1px solid var(--g2); }
+    .cap h3 { font-size:18px; font-weight:700; color:var(--g7); margin-bottom:10px; letter-spacing:-0.02em; }
+    .cap p { font-size:15px; font-weight:300; color:var(--g5); line-height:1.6; }
+    .cap-list { list-style:none; margin-top:10px; }
+    .cap-list li { font-size:14px; color:var(--g5); padding:5px 0 5px 22px; position:relative; font-weight:400; }
+    .cap-list li::before { content:''; position:absolute; left:0; top:13px; width:8px; height:8px; border-radius:50%; background:var(--green); }
+
+    /* STACK */
+    #stack { background:var(--g7); color:#fff; }
+    #stack .s-eyebrow { color:var(--green); }
+    #stack .s-title { color:#fff; }
+    #stack .s-lead { color:rgba(255,255,255,0.65); }
+    .stack-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:32px; }
+    .stack-col h4 { font-size:13px; font-weight:700; color:var(--green); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:14px; }
+    .stack-tags { display:flex; flex-wrap:wrap; gap:6px; }
+    .stack-tags span { font-size:13px; padding:6px 12px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); border-radius:6px; color:rgba(255,255,255,0.85); font-weight:500; }
+
+    /* CONTACT */
+    #contact { padding:100px 0; }
+    .contact-card { background:var(--g7); color:#fff; border-radius:20px; padding:60px 48px; text-align:center; position:relative; overflow:hidden; border:1.5px solid rgba(255,255,255,0.05); }
+    .contact-card::before { content:''; position:absolute; inset:0; background:radial-gradient(circle at 50% 0%,rgba(24,201,82,0.18) 0%,transparent 60%); pointer-events:none; }
+    .contact-card h2 { font-size:clamp(28px,3.4vw,44px); font-weight:700; letter-spacing:-0.04em; line-height:1.1; margin-bottom:14px; position:relative; }
+    .contact-card h2 em { font-family:'Instrument Serif',serif; font-style:italic; font-weight:400; color:var(--green); }
+    .contact-card p { font-size:16px; color:rgba(255,255,255,0.7); font-weight:300; max-width:480px; margin:0 auto 28px; position:relative; }
+    .contact-links { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; position:relative; }
+    .contact-links a { display:inline-flex; align-items:center; gap:7px; font-size:14px; font-weight:600; padding:12px 22px; border-radius:9px; text-decoration:none; transition:transform .15s, background .2s; }
+    .contact-links a:hover { transform:translateY(-2px); }
+    .c-primary { background:var(--green); color:#fff; }
+    .c-primary:hover { background:var(--green-d); }
+    .c-secondary { background:rgba(255,255,255,0.08); color:#fff; border:1px solid rgba(255,255,255,0.12); }
+    .c-secondary:hover { background:rgba(255,255,255,0.14); }
+
+    @keyframes fadeUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+    .reveal { opacity:0; transform:translateY(24px); transition:opacity .7s var(--ease-out), transform .7s var(--ease-out); }
+    .reveal.on { opacity:1; transform:translateY(0); }
+
+    @media (max-width:900px) {
+      .hero { grid-template-columns:1fr; padding:110px 0 40px; }
+      .hero-art { max-width:300px; }
+      .metrics { grid-template-columns:1fr 1fr; }
+      .metric:nth-child(2) { border-right:none; }
+      .metric:nth-child(1), .metric:nth-child(2) { border-bottom:1.5px solid rgba(24,201,82,0.22); }
+      .proj-card { grid-template-columns:1fr; }
+      .proj-stats { padding-top:20px; border-top:1px solid var(--g2); }
+      .caps { grid-template-columns:1fr; }
+      .stack-grid { grid-template-columns:1fr; }
+    }
+    @media (max-width:600px) {
+      .wrap { padding:0 24px; }
+      .nav-inner { padding:0 24px; }
+      .metrics { grid-template-columns:1fr; }
+      .metric { border-right:none !important; border-bottom:1.5px solid rgba(24,201,82,0.22); }
+      .metric:last-child { border-bottom:none; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-back"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> All roles</a>
+    <div class="nav-name"><strong>Maxim Smirnov</strong> · Growth / Content</div>
+    <span class="nav-pill">Open to PM roles</span>
+    <a href="#contact" class="nav-hire">Hire</a>
+  </div>
+</nav>
+
+<header class="hero wrap">
+  <div>
+    <h1>I grow products with <em>organic distribution</em> and content — not paid spend.</h1>
+    <p class="hero-sub">I've taken a Moldovan marketplace from <strong>zero to 100+ registered users</strong> and <strong>top of Google for the niche</strong> — using SEO, content, community, and bilingual positioning, with zero paid acquisition budget. I also write tech content professionally, having published daily at <strong>ITC.ua</strong> under editorial deadlines.</p>
+    <div class="hero-cta">
+      <a href="Maxim_Smirnov_Resume.pdf" class="btn-d">Resume PDF <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></a>
+      <a href="#projects" class="btn-l">See shipped work</a>
+    </div>
+  </div>
+  <div class="hero-art">
+    <svg viewBox="0 0 320 420" xmlns="http://www.w3.org/2000/svg" fill="none">
+      <defs>
+        <linearGradient id="grg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#18c952" stop-opacity="0.18"/>
+          <stop offset="1" stop-color="#18c952" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <rect width="320" height="420" fill="#0f0f0e"/>
+      <rect width="320" height="420" fill="url(#grg)"/>
+      <!-- growth curve -->
+      <path d="M 30 320 Q 100 310, 130 280 T 200 200 Q 240 130, 290 90" stroke="#18c952" stroke-width="2" fill="none"/>
+      <path d="M 30 320 Q 100 310, 130 280 T 200 200 Q 240 130, 290 90 L 290 360 L 30 360 Z" fill="#18c952" fill-opacity="0.12"/>
+      <line x1="30" y1="360" x2="290" y2="360" stroke="#fff" stroke-opacity="0.2" stroke-width="1"/>
+      <line x1="30" y1="80" x2="30" y2="360" stroke="#fff" stroke-opacity="0.2" stroke-width="1"/>
+      <!-- article lines (content) -->
+      <rect x="40" y="100" width="100" height="6" rx="2" fill="#18c952" fill-opacity="0.55"/>
+      <rect x="40" y="114" width="70" height="4" rx="1.5" fill="#fff" fill-opacity="0.18"/>
+      <rect x="40" y="124" width="85" height="4" rx="1.5" fill="#fff" fill-opacity="0.12"/>
+      <!-- data points on curve -->
+      <circle cx="60" cy="318" r="3" fill="#18c952"/>
+      <circle cx="130" cy="280" r="3" fill="#18c952"/>
+      <circle cx="200" cy="200" r="4" fill="#18c952" fill-opacity="0.8"/>
+      <circle cx="290" cy="90" r="5" fill="#18c952"/>
+      <!-- corner labels -->
+      <text x="24" y="36" font-family="Helvetica" font-size="8" fill="#606060" letter-spacing="0.1em" font-weight="600">GROWTH</text>
+      <text x="24" y="48" font-family="Helvetica" font-size="8" fill="#18c952" letter-spacing="0.1em" font-weight="600">& CONTENT</text>
+      <text x="296" y="396" font-family="Helvetica" font-size="8" fill="#606060" letter-spacing="0.1em" text-anchor="end">/growth</text>
+    </svg>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="metrics">
+    <div class="metric"><div class="metric-n">100<span class="g">+</span></div><div class="metric-l">Organic users acquired</div></div>
+    <div class="metric"><div class="metric-n">0</div><div class="metric-l">Paid acquisition budget</div></div>
+    <div class="metric"><div class="metric-n">Top 1</div><div class="metric-l">Google ranking for niche</div></div>
+    <div class="metric"><div class="metric-n">Daily</div><div class="metric-l">Editorial cadence at ITC.ua</div></div>
+  </div>
+</div>
+
+<section id="projects" class="reveal">
+  <div class="wrap">
+    <div class="s-head">
+      <h2 class="s-title">Growth work I've <em>shipped.</em></h2>
+      <p class="s-lead">Real organic acquisition — for my own products and as a published tech writer.</p>
+    </div>
+
+    <a href="freelance.html" class="proj-card">
+      <div>
+        <div class="proj-meta">
+          <span class="proj-type">Marketplace</span>
+          <span class="proj-period">2025 – Present · freelance-moldova.com</span>
+        </div>
+        <h3 class="proj-title">Freelance Moldova — Organic Growth</h3>
+        <p class="proj-desc">Took a brand-new marketplace from zero to <strong>100+ registered users and 30+ posted jobs</strong> with zero paid spend. Strategy: <strong>SEO-first content</strong> targeting the underserved "фриланс Молдова" query (now ranking on Google's first page), <strong>bilingual RU/RO positioning</strong> to maximise addressable market, community presence in relevant Moldovan channels, and retention loops through email notifications and boost mechanics.</p>
+      </div>
+      <div class="proj-stats">
+        <div class="proj-stat"><div class="proj-stat-n">100<span class="g">+</span></div><div class="proj-stat-l">Users</div></div>
+        <div class="proj-stat"><div class="proj-stat-n">Top 1</div><div class="proj-stat-l">Google ranking</div></div>
+      </div>
+    </a>
+
+    <a href="van7.html" class="proj-card">
+      <div>
+        <div class="proj-meta">
+          <span class="proj-type">Digital Agency</span>
+          <span class="proj-period">2026 – Present · van7-moldova.com</span>
+        </div>
+        <h3 class="proj-title">VAN7 Moldova — Multilingual Positioning</h3>
+        <p class="proj-desc">Built the agency's entire <strong>brand identity and go-to-market</strong> for Moldova's multilingual market. Four-language web presence (EN/RU/RO/UK) directly targeting each audience segment, 34+ services mapped to 6 service categories for SEO long-tail coverage, and content strategy that leveraged Moldova's underserved agency niche.</p>
+      </div>
+      <div class="proj-stats">
+        <div class="proj-stat"><div class="proj-stat-n">4</div><div class="proj-stat-l">Languages</div></div>
+        <div class="proj-stat"><div class="proj-stat-n">34<span class="g">+</span></div><div class="proj-stat-l">Service pages</div></div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<section id="caps" class="reveal">
+  <div class="wrap">
+    <div class="s-head">
+      <h2 class="s-title">What I bring as <em>growth.</em></h2>
+      <p class="s-lead">Real shipped outcomes — products growing organically, plus professional writing under editorial pressure.</p>
+    </div>
+    <div class="caps">
+      <div class="cap">
+        <h3>SEO & organic</h3>
+        <p>Ranked live products on competitive terms — without paid spend.</p>
+        <ul class="cap-list">
+          <li>Keyword research for underserved niches</li>
+          <li>On-page SEO for marketplace pages</li>
+          <li>First-page Google rankings (RU/RO)</li>
+          <li>Bilingual content strategy</li>
+        </ul>
+      </div>
+      <div class="cap">
+        <h3>Content writing</h3>
+        <p>Published daily at a major Ukrainian tech publication.</p>
+        <ul class="cap-list">
+          <li>Daily editorial deadlines at ITC.ua</li>
+          <li>AI, gadgets, research, digital innovation</li>
+          <li>WordPress CMS workflows</li>
+          <li>Research → writing → SEO → publish</li>
+        </ul>
+      </div>
+      <div class="cap">
+        <h3>Community & distribution</h3>
+        <p>Reaching users where they already are — not waiting for them to find me.</p>
+        <ul class="cap-list">
+          <li>Community presence in niche channels</li>
+          <li>Retention loops (notifications, boosts)</li>
+          <li>Multilingual positioning (4 langs)</li>
+          <li>Zero-budget GTM by design</li>
+        </ul>
+      </div>
+      <div class="cap">
+        <h3>Multilingual markets</h3>
+        <p>Building for Eastern European audiences — fluently.</p>
+        <ul class="cap-list">
+          <li>UA / RU native, EN fluent, RO conversational</li>
+          <li>RU/RO bilingual product positioning</li>
+          <li>Local market research</li>
+          <li>Cultural & regulatory awareness</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="stack" class="reveal">
+  <div class="wrap">
+    <div class="s-head">
+      <h2 class="s-title">Stack.</h2>
+      <p class="s-lead">What I use to take a product from zero to growing.</p>
+    </div>
+    <div class="stack-grid">
+      <div class="stack-col">
+        <h4>SEO & Analytics</h4>
+        <div class="stack-tags">
+          <span>Keyword research</span><span>On-page SEO</span><span>Google Search Console</span><span>Competitor analysis</span><span>Bilingual SEO</span>
+        </div>
+      </div>
+      <div class="stack-col">
+        <h4>Content</h4>
+        <div class="stack-tags">
+          <span>WordPress CMS</span><span>Tech writing</span><span>Editorial workflow</span><span>Research & sourcing</span><span>Copy editing</span>
+        </div>
+      </div>
+      <div class="stack-col">
+        <h4>Distribution</h4>
+        <div class="stack-tags">
+          <span>Organic channels</span><span>Community building</span><span>Retention loops</span><span>Email (Resend)</span><span>Multilingual positioning</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="wrap reveal">
+  <div class="contact-card">
+    <h2>Growth or content role? <em>Let's talk.</em></h2>
+    <p>I bring shipped organic growth (100+ users, top of Google) and professional editorial experience — with the founder mindset of someone who actually needs growth to pay off.</p>
+    <div class="contact-links">
+      <a href="mailto:hello@findlyten.is-a.dev" class="c-primary">Email me</a>
+      <a href="https://t.me/findlyten" class="c-secondary">Telegram</a>
+      <a href="Maxim_Smirnov_Resume.pdf" class="c-secondary">Resume PDF</a>
+    </div>
+  </div>
+</section>
+
+<script>
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (i * 0.05) + 's'; io.observe(el); });
+</script>
+
+</body>
+</html>

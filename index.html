@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230f0f0e'/><circle cx='16' cy='16' r='10' fill='%2318c952'/></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23ffffff'/><circle cx='16' cy='16' r='10' fill='%2318c952'/></svg>">
   <style>
     *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
     :root {
@@ -53,8 +53,8 @@
     .btn-l { border:1.5px solid var(--g3); color:var(--g6); font-size:15px; font-weight:500; padding:13px 24px; border-radius:8px; text-decoration:none; transition:border-color .2s, background .2s; }
     .btn-l:hover { border-color:var(--g4); background:var(--g1); }
 
-    /* PHOTO — no background, full bleed, native 2:3 aspect */
-    .hero-photo { aspect-ratio:2/3; border-radius:18px; overflow:hidden; opacity:0; animation:fadeUp .8s var(--ease-out) .3s forwards; box-shadow:0 30px 80px rgba(0,0,0,0.12), 0 0 0 1px rgba(0,0,0,0.04); }
+    /* PHOTO — styled card, real shadow, no blend with page bg */
+    .hero-photo { aspect-ratio:2/3; border-radius:18px; overflow:hidden; opacity:0; animation:fadeUp .8s var(--ease-out) .3s forwards; background:#f3f5f3; box-shadow:0 30px 80px rgba(0,0,0,0.14), 0 0 0 1px rgba(0,0,0,0.06), inset 0 0 0 1px rgba(255,255,255,0.5); }
     .hero-photo img { width:100%; height:100%; object-fit:cover; display:block; }
 
     /* STATS BAR */
@@ -186,7 +186,6 @@
 <nav>
   <div class="nav-inner">
     <a href="/" class="nav-name">Maxim Smirnov</a>
-    <span class="nav-status">Open to work</span>
     <ul class="nav-links">
       <li><a href="#work">Work</a></li>
       <li><a href="#experience">Experience</a></li>
@@ -199,7 +198,6 @@
 
 <header class="hero wrap">
   <div>
-    <div class="hero-eyebrow">Software Engineer · Moldova · Remote</div>
     <h1>I ship products end-to-end — <em>frontend, backend, infrastructure.</em></h1>
     <p class="hero-sub">I'm a software engineer who builds things that actually run. I founded and shipped two production platforms — a <strong>Next.js marketplace</strong> with PostgreSQL and PayPal, and a <strong>multilingual digital agency</strong> with a custom 4-language i18n system. I work across the full stack: React frontends, Python backends, LLM integrations, and the infrastructure layer that keeps everything running.</p>
     <div class="hero-cta">
@@ -222,30 +220,27 @@
 <section id="work" class="reveal">
   <div class="wrap">
     <div class="s-head">
-      <div class="s-eyebrow">Selected work</div>
       <h2 class="s-title">Things I've <em>actually shipped.</em></h2>
       <p class="s-lead">Live platforms with real users — not tutorials, not redesigns. Each started from identifying an empty niche and ended with production infrastructure I built and operate.</p>
     </div>
     <div class="work-grid">
 
       <a href="freelance.html" class="work-card">
-        <span class="work-cat">Marketplace</span>
         <h3 class="work-title">Freelance Moldova</h3>
         <p class="work-desc">Founded and shipped Moldova's first free freelance marketplace — Next.js 14 App Router, PostgreSQL with Prisma, NextAuth with custom JWT callbacks, PayPal Checkout integration, and a full RU/RO bilingual interface. Designed 12 database models with composite indexes, email verification, and anti-spam limits. Ranks on Google's first page for "фриланс Молдова".</p>
         <div class="work-tech"><span>Next.js 14</span><span>TypeScript</span><span>Prisma</span><span>PostgreSQL</span><span>NextAuth</span><span>Docker</span><span>PayPal</span></div>
         <div class="work-foot">
-          <span class="work-live">Live · freelance-moldova.com</span>
+          <span class="work-link">freelance-moldova.com</span>
           <span class="work-link">Case study <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
         </div>
       </a>
 
       <a href="van7.html" class="work-card">
-        <span class="work-cat">Digital Agency</span>
         <h3 class="work-title">VAN7 Moldova</h3>
         <p class="work-desc">Built Moldova's first dedicated digital agency site from scratch — a custom internationalisation system supporting 4 languages (EN/RU/RO/UK) with no framework. 34+ services across 6 categories, animated hero with word carousel, marquee ticker, cursor spotlight effect, sticky navbar with backdrop blur, and per-language directory routing with auto-detection.</p>
         <div class="work-tech"><span>HTML5</span><span>CSS Grid/Flexbox</span><span>Vanilla JS ES6+</span><span>Custom i18n</span><span>Nginx</span><span>Cloudflare CDN</span></div>
         <div class="work-foot">
-          <span class="work-live">Live · van7-moldova.com</span>
+          <span class="work-link">van7-moldova.com</span>
           <span class="work-link">Case study <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
         </div>
       </a>
@@ -257,8 +252,7 @@
 <section id="experience" class="reveal">
   <div class="wrap">
     <div class="s-head">
-      <div class="s-eyebrow">Professional experience</div>
-      <h2 class="s-title">Work history.</h2>
+      <h2 class="s-title">Work <em>history.</em></h2>
       <p class="s-lead">Beyond my own products — professional roles and collaborations.</p>
     </div>
 
@@ -286,8 +280,7 @@
 <section id="caps" class="reveal">
   <div class="wrap">
     <div class="s-head">
-      <div class="s-eyebrow">Capabilities</div>
-      <h2 class="s-title">What I work with.</h2>
+      <h2 class="s-title">What I work <em>with.</em></h2>
       <p class="s-lead">Six concrete areas where I have shipped real code into production. No padding, no buzzwords I can't defend in an interview.</p>
     </div>
     <div class="caps">
@@ -341,8 +334,7 @@
 <section id="roles-link" class="reveal">
   <div class="wrap">
     <div class="s-head">
-      <div class="s-eyebrow">Hiring for a specific role?</div>
-      <h2 class="s-title">Role-focused profiles.</h2>
+      <h2 class="s-title" style="color:#fff">Role-focused <em>profiles.</em></h2>
       <p class="s-lead">If you're hiring for a particular position, I've put together focused pages that highlight the projects, stack, and outcomes relevant to that role.</p>
     </div>
     <div class="role-list">

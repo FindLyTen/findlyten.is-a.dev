@@ -48,13 +48,21 @@
     .s-title em { font-family:'Instrument Serif',serif; font-style:italic; font-weight:400; color:var(--green); }
     .s-lead { font-size:18px; font-weight:300; color:var(--g5); line-height:1.7; }
     #work { background:var(--g1); }
-    .work-card { background:var(--g0); border:1.5px solid var(--g3); border-radius:16px; padding:32px; margin-bottom:14px; text-decoration:none; color:inherit; transition:border-color .3s, transform .3s var(--ease-out), box-shadow .3s; }
+    .work-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .work-card { background:var(--g0); border:1.5px solid var(--g3); border-radius:16px; padding:32px; margin-bottom:14px; text-decoration:none; color:inherit; position:relative; overflow:hidden; transition:border-color .3s, transform .3s var(--ease-out), box-shadow .3s; display:flex; flex-direction:column; min-height:280px; }
+    .work-card::before { content:''; position:absolute; inset:0; background:linear-gradient(135deg,rgba(24,201,82,0.06) 0%,transparent 60%); opacity:0; transition:opacity .3s; pointer-events:none; }
     .work-card:hover { border-color:rgba(24,201,82,0.5); transform:translateY(-3px); box-shadow:0 12px 36px rgba(0,0,0,0.06); }
+    .work-card:hover::before { opacity:1; }
+    .work-card > * { position:relative; }
     .work-title { font-size:22px; font-weight:700; letter-spacing:-0.025em; color:var(--g7); line-height:1.15; margin-bottom:8px; }
     .work-desc { font-size:15px; color:var(--g5); line-height:1.65; font-weight:300; margin-bottom:14px; }
     .work-desc strong { color:var(--g7); }
-    .work-tech { display:flex; flex-wrap:wrap; gap:5px; }
+    .work-tech { display:flex; flex-wrap:wrap; gap:5px; margin-bottom:18px; }
     .work-tech span { font-size:11px; color:var(--g5); background:var(--g1); border:1px solid var(--g2); padding:3px 8px; border-radius:5px; font-weight:500; }
+    .work-foot { display:flex; justify-content:space-between; align-items:center; padding-top:18px; border-top:1px solid var(--g2); margin-top:auto; }
+    .work-link { font-size:14px; font-weight:600; color:var(--g7); display:inline-flex; align-items:center; gap:5px; }
+    .work-link svg { transition:transform .2s; }
+    .work-card:hover .work-link svg { transform:translateX(4px); color:var(--green); }
     .caps { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
     .cap { padding:28px 26px; background:var(--g1); border-radius:12px; border:1px solid var(--g2); }
     .cap h3 { font-size:17px; font-weight:700; color:var(--g7); margin-bottom:10px; letter-spacing:-0.02em; }
@@ -151,17 +159,27 @@
       <p class="s-lead">Not notebook demos — real live products, directed and shipped with AI coding agents under my control.</p>
     </div>
 
-    <a href="freelance.html" class="work-card">
-      <h3 class="work-title">Freelance Moldova — Marketplace, AI-built solo</h3>
-      <p class="work-desc">Directed AI coding agents to build a full production marketplace — multilingual UX, merchant payment integration, monetisation model — while owning every product decision: what to build, who for, how to monetise, and how to deploy. Reached 100+ organic users, top of Google for the niche. <strong>This is the AI-native building model in practice: one founder, AI tools, shipped product.</strong></p>
-      <div class="work-tech"><span>AI coding agents (opencode/Claude Code)</span><span>Product direction</span><span>VPS deployment via SSH</span><span>Multilingual product</span><span>Monetisation design</span></div>
-    </a>
+    <div class="work-grid">
+      <a href="freelance.html" class="work-card">
+        <h3 class="work-title">Freelance Moldova — Marketplace, AI-built solo</h3>
+        <p class="work-desc">Directed AI coding agents to build a full production marketplace — multilingual UX, merchant payment integration, monetisation model — while owning every product decision: what to build, who for, how to monetise, and how to deploy. Reached 100+ organic users, top of Google for the niche. <strong>This is the AI-native building model in practice: one founder, AI tools, shipped product.</strong></p>
+        <div class="work-tech"><span>AI coding agents (opencode/Claude Code)</span><span>Product direction</span><span>VPS deployment via SSH</span><span>Multilingual product</span><span>Monetisation design</span></div>
+        <div class="work-foot">
+          <span class="work-link">freelance-moldova.com</span>
+          <span class="work-link">Case study <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+        </div>
+      </a>
 
-    <a href="van7.html" class="work-card">
-      <h3 class="work-title">VAN7 Moldova — Multilingual agency site, AI-built</h3>
-      <p class="work-desc">Directed AI agents to build a 4-language web presence for a Moldovan digital agency — brand identity, service taxonomy, content positioning. Demonstrates the workflow at scale: clear product spec → AI-assisted execution → live deployment → organic acquisition.</p>
-      <div class="work-tech"><span>AI coding agents</span><span>Brand & content strategy</span><span>Multilingual product</span><span>Self-deployed</span></div>
-    </a>
+      <a href="van7.html" class="work-card">
+        <h3 class="work-title">VAN7 Moldova — Multilingual agency site, AI-built</h3>
+        <p class="work-desc">Directed AI agents to build a 4-language web presence for a Moldovan digital agency — brand identity, service taxonomy, content positioning. Demonstrates the workflow at scale: clear product spec → AI-assisted execution → live deployment → organic acquisition.</p>
+        <div class="work-tech"><span>AI coding agents</span><span>Brand & content strategy</span><span>Multilingual product</span><span>Self-deployed</span></div>
+        <div class="work-foot">
+          <span class="work-link">van7-moldova.com</span>
+          <span class="work-link">Case study <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+        </div>
+      </a>
+    </div>
   </div>
 </section>
 
@@ -244,8 +262,9 @@
     <h2>AI-native ops role? <em>Let's talk.</em></h2>
     <p>If you're hiring for a role that uses AI tools to ship and operate products — not a senior engineering role — I'm a strong fit. I've done exactly this, end to end, twice.</p>
     <div class="contact-links">
-      <a href="mailto:hello@findlyten.is-a.dev" class="c-primary">Email me</a>
+      <a href="mailto:maxsmirnov428@gmail.com" class="c-primary">Email me</a>
       <a href="https://t.me/findlyten" class="c-secondary">Telegram</a>
+      <a href="https://www.linkedin.com/in/maxim-smirnov-van7/" class="c-secondary">LinkedIn</a>
       <a href="Maxim_Smirnov_Resume.pdf" class="c-secondary">Resume PDF</a>
     </div>
   </div>

@@ -3,105 +3,89 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Freelance Moldova — Case Study · Maxim Smirnov</title>
-  <meta name="description" content="How I built Moldova's first freelance marketplace from scratch — tech stack, architecture, monetisation, and results.">
+  <title>Freelance Moldova — Maxim Smirnov</title>
+  <meta name="description" content="How I spotted an untapped niche in Moldova, designed the product and monetisation, and grew it to 100+ users with zero paid spend — built AI-native.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23ffffff'/><circle cx='16' cy='16' r='10' fill='%2318c952'/></svg>">
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --g0:#ffffff; --g1:#f7f7f5; --g2:#eeeeed; --g3:#dededd;
-      --g4:#ababaa; --g5:#606060; --g6:#282826; --g7:#0f0f0e;
-      --green:#18c952; --green-d:#12a340; --green-pale:#e6f9ed;
-      --ease-out:cubic-bezier(0.16,1,0.3,1);
-    }
+    *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+    :root { --g0:#fff; --g1:#f7f7f5; --g2:#eeeeed; --g3:#dededd; --g4:#ababaa; --g5:#606060; --g6:#282826; --g7:#0f0f0e; --green:#18c952; --green-d:#12a340; --green-pale:#e6f9ed; --ease-out:cubic-bezier(0.16,1,0.3,1); }
     html { scroll-behavior:smooth; }
     body { font-family:'Space Grotesk',system-ui,sans-serif; background:var(--g0); color:var(--g7); font-size:17px; line-height:1.6; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
-
-    /* NAV */
     nav { position:fixed; top:0; left:0; right:0; z-index:100; height:58px; }
-    nav::before { content:''; position:absolute; inset:0; background:rgba(255,255,255,0.88); backdrop-filter:blur(18px); border-bottom:1px solid var(--g2); z-index:-1; }
-    .nav-inner { max-width:800px; margin:0 auto; padding:0 40px; height:100%; display:flex; align-items:center; justify-content:space-between; }
-    .nav-back { display:inline-flex; align-items:center; gap:8px; font-size:14px; font-weight:600; color:var(--g5); text-decoration:none; transition:color 0.2s; }
-    .nav-back:hover { color:var(--green); }
-    .nav-back svg { width:16px; height:16px; }
-    .nav-right { font-size:13px; color:var(--g4); }
+    nav::before { content:''; position:absolute; inset:0; background:rgba(255,255,255,0.88); backdrop-filter:blur(18px) saturate(160%); -webkit-backdrop-filter:blur(18px) saturate(160%); border-bottom:1px solid var(--g2); z-index:-1; }
+    .nav-inner { max-width:1100px; margin:0 auto; padding:0 40px; height:100%; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .nav-back { display:inline-flex; align-items:center; gap:8px; font-size:15px; font-weight:500; color:var(--g5); text-decoration:none; transition:color .2s; }
+    .nav-back:hover { color:var(--g7); }
+    .nav-name { font-size:15px; font-weight:600; color:var(--g5); }
+    .nav-name strong { color:var(--g7); }
+    .nav-hire { background:var(--g7); color:#fff; font-size:14px; font-weight:600; padding:8px 18px; border-radius:8px; text-decoration:none; transition:background .2s, transform .15s; }
+    .nav-hire:hover { background:var(--g6); transform:translateY(-1px); }
+    .wrap { max-width:820px; margin:0 auto; padding:0 40px; }
 
-    /* WRAP */
-    .wrap { max-width:800px; margin:0 auto; padding:0 40px; }
+    .hero { padding:130px 0 60px; }
+    .hero-eyebrow { font-size:13px; font-weight:600; color:var(--green-d); letter-spacing:0.04em; margin-bottom:18px; opacity:0; animation:fadeUp .6s var(--ease-out) .05s forwards; }
+    .hero h1 { font-size:clamp(48px,6.4vw,84px); font-weight:700; line-height:1.0; letter-spacing:-0.04em; color:var(--g7); margin-bottom:24px; opacity:0; animation:fadeUp .8s var(--ease-out) .12s forwards; }
+    .hero h1 em { font-family:'Instrument Serif',serif; font-style:italic; font-weight:400; color:var(--green); }
+    .hero-sub { font-size:20px; font-weight:300; color:var(--g5); line-height:1.65; max-width:680px; margin-bottom:36px; opacity:0; animation:fadeUp .7s var(--ease-out) .24s forwards; }
+    .hero-sub strong { color:var(--g7); font-weight:600; }
+    .hero-meta { display:grid; grid-template-columns:repeat(4,1fr); border:1.5px solid rgba(24,201,82,0.4); border-radius:14px; overflow:hidden; box-shadow:0 0 28px rgba(24,201,82,0.10); opacity:0; animation:fadeUp .6s var(--ease-out) .36s forwards; }
+    .hm-item { padding:22px 24px; border-right:1.5px solid rgba(24,201,82,0.22); }
+    .hm-item:last-child { border-right:none; }
+    .hm-n { font-size:30px; font-weight:700; letter-spacing:-0.04em; color:var(--g7); line-height:1; margin-bottom:5px; }
+    .hm-n .g { color:var(--green); }
+    .hm-l { font-size:12px; color:var(--g4); font-weight:500; line-height:1.4; }
 
-    /* HERO */
-    .hero { padding:120px 0 60px; }
-    .hero-tag { display:inline-flex; align-items:center; gap:8px; background:var(--green-pale); border:1px solid rgba(24,201,82,0.25); border-radius:100px; padding:5px 14px; font-size:12px; font-weight:600; color:var(--green-d); letter-spacing:0.06em; text-transform:uppercase; margin-bottom:24px; }
-    .hero h1 { font-family:'Space Grotesk',sans-serif; font-size:clamp(36px,5vw,60px); font-weight:700; letter-spacing:-0.04em; color:var(--g7); line-height:1.05; margin-bottom:20px; }
-    .hero h1 span { color:var(--green); font-family:'Instrument Serif',serif; font-style:italic; font-weight:400; }
-    .hero-sub { font-size:18px; font-weight:300; color:var(--g5); line-height:1.7; max-width:600px; margin-bottom:40px; }
-    .hero-meta { display:flex; gap:32px; flex-wrap:wrap; padding-top:32px; border-top:1px solid var(--g3); }
-    .meta-item { display:flex; flex-direction:column; gap:4px; }
-    .meta-label { font-size:11px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--g4); }
-    .meta-value { font-size:14px; font-weight:600; color:var(--g7); }
-    .meta-value a { color:var(--green-d); text-decoration:none; border-bottom:1px solid rgba(24,201,82,0.3); }
+    section { padding:60px 0; }
+    .s-eyebrow { font-size:12px; font-weight:700; color:var(--green-d); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:14px; }
+    .s-title { font-size:clamp(28px,3.4vw,44px); font-weight:700; letter-spacing:-0.04em; line-height:1.1; margin-bottom:18px; }
+    .s-title em { font-family:'Instrument Serif',serif; font-style:italic; font-weight:400; color:var(--green); }
+    .s-body p { font-size:18px; font-weight:300; color:var(--g5); line-height:1.75; margin-bottom:18px; }
+    .s-body p strong { color:var(--g7); font-weight:600; }
+    .s-body p em { font-family:'Instrument Serif',serif; font-style:italic; color:var(--green-d); font-weight:400; }
+    .s-body ul { list-style:none; margin:18px 0; }
+    .s-body li { font-size:16px; color:var(--g5); padding:8px 0 8px 28px; position:relative; line-height:1.6; }
+    .s-body li::before { content:''; position:absolute; left:0; top:18px; width:8px; height:8px; border-radius:50%; background:var(--green); }
+    .s-body li strong { color:var(--g7); font-weight:600; }
 
-    /* STATS ROW */
-    .stats-row { display:grid; grid-template-columns:repeat(4,1fr); gap:2px; margin:60px 0; }
-    .stat-box { background:var(--g1); border:1px solid var(--g3); padding:24px 20px; border-radius:12px; text-align:center; transition:border-color 0.25s,transform 0.25s var(--ease-out),box-shadow 0.25s; }
-    .stat-box:hover { border-color:rgba(24,201,82,0.45); transform:translateY(-3px); box-shadow:0 8px 24px rgba(24,201,82,0.1); }
-    .stat-box:first-child { border:1.5px solid rgba(24,201,82,0.4); box-shadow:0 0 20px rgba(24,201,82,0.1); }
-    .stat-big { font-family:'Space Grotesk',sans-serif; font-size:36px; font-weight:700; color:var(--green); letter-spacing:-0.04em; line-height:1; margin-bottom:6px; }
-    .stat-desc { font-size:12px; color:var(--g4); font-weight:500; }
+    #how { background:var(--g1); }
+    .how-card { background:var(--g0); border:1.5px solid var(--g3); border-radius:14px; padding:28px; margin-bottom:14px; }
+    .how-card h3 { font-size:18px; font-weight:700; color:var(--g7); letter-spacing:-0.02em; margin-bottom:10px; }
+    .how-card p { font-size:15px; color:var(--g5); line-height:1.65; font-weight:300; }
 
-    /* CONTENT */
-    .content { padding:20px 0 80px; }
-    .section { margin-bottom:60px; }
-    .section-title { font-family:'Space Grotesk',sans-serif; font-size:22px; font-weight:700; color:var(--g7); letter-spacing:-0.03em; margin-bottom:16px; padding-bottom:12px; border-bottom:1px solid; border-image:linear-gradient(90deg,rgba(24,201,82,0.7),rgba(24,201,82,0.1)) 1; position:relative; }
-    .section-title::after { content:''; position:absolute; bottom:0; left:0; width:100%; height:3px; background:var(--green); box-shadow:0 0 10px rgba(24,201,82,0.6); border-radius:2px; }
-    p { font-size:16px; font-weight:300; color:var(--g5); line-height:1.8; margin-bottom:14px; }
-    p strong { color:var(--g7); font-weight:600; }
+    .stack-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+    .stack-row span { font-size:13px; color:var(--g5); background:var(--g1); border:1px solid var(--g2); padding:6px 12px; border-radius:6px; font-weight:500; }
 
-    /* TECH STACK */
-    .tech-grid { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
-    .tech-tag { font-size:12px; font-weight:600; color:var(--g6); background:var(--g2); border:1px solid var(--g3); padding:6px 14px; border-radius:6px; letter-spacing:0.02em; transition:border-color 0.2s,background 0.2s; }
-    .tech-tag:hover { border-color:rgba(24,201,82,0.4); background:var(--green-pale); color:var(--green-d); }
-    .tech-tag.highlight { background:var(--green-pale); border-color:rgba(24,201,82,0.3); color:var(--green-d); }
+    .contact-card { background:var(--g7); color:#fff; border-radius:18px; padding:48px 40px; text-align:center; position:relative; overflow:hidden; }
+    .contact-card::before { content:''; position:absolute; inset:0; background:radial-gradient(circle at 50% 0%,rgba(24,201,82,0.18) 0%,transparent 60%); pointer-events:none; }
+    .contact-card h2 { font-size:clamp(24px,3vw,36px); font-weight:700; letter-spacing:-0.04em; line-height:1.1; margin-bottom:12px; position:relative; }
+    .contact-card h2 em { font-family:'Instrument Serif',serif; font-style:italic; font-weight:400; color:var(--green); }
+    .contact-card p { font-size:15px; color:rgba(255,255,255,0.7); font-weight:300; max-width:460px; margin:0 auto 24px; position:relative; }
+    .contact-links { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; position:relative; }
+    .contact-links a { display:inline-flex; align-items:center; gap:7px; font-size:14px; font-weight:600; padding:11px 20px; border-radius:8px; text-decoration:none; transition:transform .15s, background .2s; }
+    .contact-links a:hover { transform:translateY(-2px); }
+    .c-primary { background:var(--green); color:#fff; }
+    .c-primary:hover { background:var(--green-d); }
+    .c-secondary { background:rgba(255,255,255,0.08); color:#fff; border:1px solid rgba(255,255,255,0.12); }
+    .c-secondary:hover { background:rgba(255,255,255,0.14); }
 
-    /* FEATURE LIST */
-    .feature-list { display:grid; gap:12px; margin-top:16px; }
-    .feature-item { display:grid; grid-template-columns:20px 1fr; gap:12px; align-items:start; padding:14px 0; border-top:1px solid var(--g2); }
-    .feature-item:first-child { border-top:none; padding-top:0; }
-    .feature-dot { width:6px; height:6px; border-radius:50%; background:var(--green); box-shadow:0 0 6px rgba(24,201,82,0.5); margin-top:7px; }
-    .feature-text { font-size:15px; font-weight:300; color:var(--g5); line-height:1.65; }
-    .feature-text strong { color:var(--g7); font-weight:600; }
+    @keyframes fadeUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+    .reveal { opacity:0; transform:translateY(24px); transition:opacity .7s var(--ease-out), transform .7s var(--ease-out); }
+    .reveal.on { opacity:1; transform:translateY(0); }
 
-    /* MONETISATION BOX */
-    .mono-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:20px; }
-    .mono-card { background:var(--g1); border:1.5px solid var(--g3); border-radius:12px; padding:24px; transition:border-color 0.2s; }
-    .mono-card:hover { border-color:rgba(24,201,82,0.4); }
-    .mono-price { font-family:'Space Grotesk',sans-serif; font-size:28px; font-weight:700; color:var(--green); letter-spacing:-0.03em; margin-bottom:4px; }
-    .mono-name { font-size:14px; font-weight:700; color:var(--g7); margin-bottom:8px; }
-    .mono-desc { font-size:13px; font-weight:300; color:var(--g5); line-height:1.6; }
-
-    /* BACK TO PORTFOLIO */
-    .back-section { padding:60px 0; border-top:1px solid var(--g2); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
-    .btn-back { display:inline-flex; align-items:center; gap:8px; background:var(--g7); color:#fff; font-size:14px; font-weight:600; padding:12px 24px; border-radius:8px; text-decoration:none; transition:background 0.2s,transform 0.15s; }
-    .btn-back:hover { background:var(--g6); transform:translateY(-1px); }
-    .btn-live { display:inline-flex; align-items:center; gap:8px; border:1.5px solid rgba(24,201,82,0.4); color:var(--green-d); font-size:14px; font-weight:600; padding:12px 24px; border-radius:8px; text-decoration:none; background:var(--green-pale); transition:all 0.2s; }
-    .btn-live:hover { border-color:var(--green); transform:translateY(-1px); }
-
-    /* REVEAL */
-    .reveal { opacity:0; transform:translateY(20px); transition:opacity 0.6s var(--ease-out),transform 0.6s var(--ease-out); }
-    .reveal.in { opacity:1; transform:none; }
-
-    /* CURSOR */
-    @media (pointer:fine) { *{cursor:none!important} }
-    .cursor-glow { position:fixed; pointer-events:none; z-index:9999; width:8px; height:8px; transform:translate(-50%,-50%); border-radius:50%; background:#18c952; box-shadow:0 0 4px 1px rgba(24,201,82,0.9),0 0 12px 4px rgba(24,201,82,0.35),0 0 28px 8px rgba(24,201,82,0.12); transition:width 0.25s,height 0.25s; }
-    .cursor-glow.big { width:13px; height:13px; }
-    @media (hover:none) { .cursor-glow{display:none} }
-
-    @media (max-width:640px) {
-      .wrap{padding:0 20px} .stats-row{grid-template-columns:1fr 1fr} .mono-grid{grid-template-columns:1fr}
-      .hero-meta{gap:20px} .back-section{flex-direction:column}
+    @media (max-width:760px) {
+      .hero-meta { grid-template-columns:1fr 1fr; }
+      .hm-item:nth-child(2) { border-right:none; }
+      .hm-item:nth-child(1), .hm-item:nth-child(2) { border-bottom:1.5px solid rgba(24,201,82,0.22); }
+      .wrap { padding:0 24px; }
+      .nav-inner { padding:0 24px; }
+    }
+    @media (max-width:480px) {
+      .hero-meta { grid-template-columns:1fr; }
+      .hm-item { border-right:none !important; border-bottom:1.5px solid rgba(24,201,82,0.22); }
+      .hm-item:last-child { border-bottom:none; }
     }
   </style>
 </head>
@@ -109,182 +93,136 @@
 
 <nav>
   <div class="nav-inner">
-    <a href="index.html" class="nav-back">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-       Back to portfolio
-     </a>
-   </div>
+    <a href="index.html" class="nav-back"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Back to portfolio</a>
+    <div class="nav-name"><strong>Maxim Smirnov</strong> · Freelance Moldova</div>
+    <a href="https://freelance-moldova.com" class="nav-hire">Visit live</a>
+  </div>
 </nav>
 
-<div class="wrap">
-  <div class="hero">
-    <h1>Freelance <span>Moldova</span></h1>
-    <p class="hero-sub">How I identified an untapped niche, built Moldova's first freelance marketplace from scratch, and shipped a production-grade platform — solo, with no budget.</p>
-    <div class="hero-meta">
-      <div class="meta-item">
-        <span class="meta-label">Role</span>
-        <span class="meta-value">Founder & Product Lead</span>
-      </div>
-      <div class="meta-item">
-        <span class="meta-label">Period</span>
-        <span class="meta-value">2025 – Present</span>
-      </div>
-      <div class="meta-item">
-        <span class="meta-label">Live at</span>
-        <span class="meta-value"><a href="https://freelance-moldova.com" target="_blank">freelance-moldova.com</a></span>
-      </div>
-      <div class="meta-item">
-        <span class="meta-label">Stack</span>
-        <span class="meta-value">Next.js · PostgreSQL · Docker</span>
-      </div>
+<header class="hero wrap">
+  <div class="hero-eyebrow">Marketplace · 2025 – Present</div>
+  <h1>Freelance <em>Moldova.</em></h1>
+  <p class="hero-sub">How I spotted an untapped niche in Moldova, designed the product and monetisation from scratch, and grew it to <strong>100+ users and 30+ posted jobs</strong> with zero paid spend — built AI-native, solo.</p>
+  <div class="hero-meta">
+    <div class="hm-item"><div class="hm-n">100<span class="g">+</span></div><div class="hm-l">Registered users</div></div>
+    <div class="hm-item"><div class="hm-n">30<span class="g">+</span></div><div class="hm-l">Jobs posted</div></div>
+    <div class="hm-item"><div class="hm-n">Top 1</div><div class="hm-l">Google ranking for niche</div></div>
+    <div class="hm-item"><div class="hm-n">0</div><div class="hm-l">Paid acquisition spend</div></div>
+  </div>
+</header>
+
+<section class="wrap reveal">
+  <div class="s-eyebrow">The problem</div>
+  <h2 class="s-title">Moldova had <em>no</em> freelance marketplace.</h2>
+  <div class="s-body">
+    <p>Moldova — a country of 2.6M with a fast-growing IT and creative sector — had no dedicated platform where local talent could find local clients. Local freelancers went through expensive international platforms like Upwork, where Moldova barely registers as a market. Businesses looking for local talent had nowhere organised to look.</p>
+    <p>The gap was obvious once you looked for it. <strong>Nobody was building for Moldova's freelance economy specifically.</strong></p>
+  </div>
+</section>
+
+<section class="wrap reveal">
+  <div class="s-eyebrow">My role</div>
+  <h2 class="s-title">Founder & <em>product lead.</em></h2>
+  <div class="s-body">
+    <p>I owned every decision a founder owns — <strong>not just the build, but the why and the who behind it.</strong> No co-founder, no team, no external budget.</p>
+    <ul>
+      <li><strong>Market research</strong> — validated that Moldova's freelance market was underserved before building anything</li>
+      <li><strong>Value proposition</strong> — defined what "free, Moldovan-first" actually means in product terms</li>
+      <li><strong>User positioning</strong> — RU/RO bilingual from day one, to maximise the addressable market</li>
+      <li><strong>Monetisation design</strong> — boost system + subscription tier, with a payment provider chosen specifically for the Moldovan market</li>
+      <li><strong>Organic growth strategy</strong> — SEO-first content, community presence, retention loops</li>
+      <li><strong>Direction of the build</strong> — AI coding agents (opencode / Claude Code style) under my control, end to end</li>
+    </ul>
+  </div>
+</section>
+
+<section class="wrap reveal">
+  <div class="s-eyebrow">Product & monetisation</div>
+  <h2 class="s-title">Built to <em>sustain itself.</em></h2>
+  <div class="s-body">
+    <p>A product that doesn't pay for itself isn't really a product. I designed two complementary revenue streams from day one:</p>
+    <ul>
+      <li><strong>Boost system</strong> — freelancers and job posters can pay to boost their listing's visibility for a window of time</li>
+      <li><strong>PRO subscription</strong> — premium tier with profile enhancements and priority placement</li>
+    </ul>
+    <p>For payments, I researched and compared providers that actually work for the Moldovan market — local bank eCommerce (MAIB, Victoriabank), PayPal Business, Paddle, Stripe — and selected a <strong>merchant payment provider</strong> that covers Visa/Mastercard without requiring a registered Moldovan business entity. This was a real product decision, not a technical one: which option unblocks the most paying users.</p>
+  </div>
+</section>
+
+<section class="wrap reveal">
+  <div class="s-eyebrow">Growth & outcomes</div>
+  <h2 class="s-title">100+ users, <em>zero</em> paid spend.</h2>
+  <div class="s-body">
+    <p>I acquired every user organically. The strategy was specific:</p>
+    <ul>
+      <li><strong>SEO-first content</strong> targeting the underserved "фриланс Молдова" query — now ranking on Google's first page</li>
+      <li><strong>Bilingual RU/RO positioning</strong> doubling the addressable audience</li>
+      <li><strong>Community presence</strong> in Moldovan freelancer and small-business channels</li>
+      <li><strong>Retention loops</strong> — email notifications, boost mechanics, in-platform messaging</li>
+    </ul>
+    <p>Result: <strong>100+ registered users, 30+ posted jobs, ranking #1 for the niche</strong> — and growing organically without a marketing budget.</p>
+  </div>
+</section>
+
+<section id="how" class="reveal">
+  <div class="wrap">
+    <div class="s-eyebrow">How I worked</div>
+    <h2 class="s-title">Built <em>AI-native.</em></h2>
+    <div class="s-body" style="margin-bottom:36px;">
+      <p>I want to be direct about this: <strong>I don't write production code by hand, and I don't pretend to.</strong> What I do is direct AI coding agents — tools like <strong>opencode</strong> and <strong>Claude Code</strong> — to build the product under my control, end to end. The product decisions, the what and the why, are entirely mine. The execution layer is AI-assisted.</p>
+      <p>This is the model that let me ship a full marketplace solo, at founder speed, without an engineering team.</p>
+    </div>
+
+    <div class="how-card">
+      <h3>What I owned entirely</h3>
+      <p>Market research, value proposition, user positioning, monetisation model, payment provider selection, growth strategy, content, bilingual UX decisions, deployment target, iteration prioritisation. Every decision that answers "what should this be?" — mine.</p>
+    </div>
+
+    <div class="how-card">
+      <h3>What I directed AI agents to handle</h3>
+      <p>Translating my product spec into working code: building features, designing database structure under my guidance, integrating third-party APIs (payments, email, captcha), setting up deployment, fixing issues. I review every change, but I'm not the one typing the code.</p>
+    </div>
+
+    <div class="how-card">
+      <h3>Stack used in this build</h3>
+      <p>The technology choices were driven by what lets AI agents ship fastest and what's reliable to operate — not by personal framework mastery. List for reference, not as personal hard skills:</p>
+      <div class="stack-row"><span>Next.js 14</span><span>TypeScript</span><span>PostgreSQL</span><span>Prisma</span><span>NextAuth</span><span>Tailwind</span><span>Docker</span><span>Nginx</span><span>Cloudflare</span><span>Merchant payment provider</span><span>hCaptcha</span><span>Resend (email)</span></div>
     </div>
   </div>
+</section>
 
-  <!-- STATS -->
-  <div class="stats-row reveal">
-    <div class="stat-box">
-      <div class="stat-big">100+</div>
-      <div class="stat-desc">Registered users</div>
-    </div>
-    <div class="stat-box">
-      <div class="stat-big">30+</div>
-      <div class="stat-desc">Jobs posted</div>
-    </div>
-    <div class="stat-box">
-      <div class="stat-big">13</div>
-      <div class="stat-desc">IT categories</div>
-    </div>
-    <div class="stat-box">
-      <div class="stat-big">99.9%</div>
-      <div class="stat-desc">Uptime on VPS</div>
+<section class="wrap reveal">
+  <div class="s-eyebrow">What I learned</div>
+  <h2 class="s-title">Founder lessons <em>from a live product.</em></h2>
+  <div class="s-body">
+    <ul>
+      <li><strong>Distribution beats features.</strong> The product won because of SEO and bilingual positioning, not because of feature depth</li>
+      <li><strong>Payment provider fit is a product decision.</strong> The "best" technical option doesn't matter if users can't actually pay</li>
+      <li><strong>AI-native building is real.</strong> A founder with the right product instincts can ship — and grow — without an engineering team</li>
+      <li><strong>Multilingual is leverage.</strong> One RU/RO decision doubled the addressable market for free</li>
+    </ul>
+  </div>
+</section>
+
+<section class="wrap reveal" style="padding-bottom:100px;">
+  <div class="contact-card">
+    <h2>Hiring a founder-minded <em>PM or growth</em> hire?</h2>
+    <p>I built this solo, end to end. I can talk for hours about the why behind every decision — and I have the live product to back it up.</p>
+    <div class="contact-links">
+      <a href="mailto:hello@findlyten.is-a.dev" class="c-primary">Email me</a>
+      <a href="https://t.me/findlyten" class="c-secondary">Telegram</a>
+      <a href="Maxim_Smirnov_Resume.pdf" class="c-secondary">Resume PDF</a>
+      <a href="index.html" class="c-secondary">All work</a>
     </div>
   </div>
-
-  <div class="content">
-
-    <!-- THE PROBLEM -->
-    <div class="section reveal">
-      <div class="section-title">The problem</div>
-      <p>Moldova's freelance market had no dedicated platform. Local IT specialists looking for clients — and businesses looking for local talent — had nowhere to connect without going through expensive international platforms like Upwork, where Moldova barely registers as a market.</p>
-      <p><strong>The gap was obvious.</strong> A free, Moldovan-first freelance marketplace didn't exist. I decided to build it.</p>
-    </div>
-
-    <!-- MY ROLE -->
-    <div class="section reveal">
-      <div class="section-title">My role</div>
-      <p>I owned every aspect of this product — from initial market research and product definition through technical architecture, implementation, and ongoing growth. No co-founder, no budget, no external team.</p>
-      <div class="feature-list">
-        <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Product strategy</strong> — defined the value proposition, user personas, feature prioritisation, and go-to-market approach for the Moldovan market</div></div>
-        <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Technical architecture</strong> — designed and built the full stack: Next.js 14 with App Router, PostgreSQL, Prisma ORM, Docker, Nginx, Cloudflare</div></div>
-        <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Monetisation design</strong> — researched payment providers for the Moldovan market, integrated PayPal Checkout, designed PRO subscription and boost systems</div></div>
-        <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Infrastructure & DevOps</strong> — deployed on VPS (Contabo Ubuntu), Docker Compose orchestration, automated backups, deploy pipeline, SSL, CDN</div></div>
-        <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Growth & community</strong> — organic user acquisition, bilingual RU/RO interface, SEO — ranked on first page of Google for "фриланс Молдова"</div></div>
-      </div>
-    </div>
-
-    <!-- TECH STACK -->
-    <div class="section reveal">
-      <div class="section-title">Technical stack</div>
-      <p>Built on a modern, production-grade stack. Every technology choice was deliberate — optimised for developer velocity, scalability, and running lean on a single VPS.</p>
-      <div class="tech-grid">
-        <span class="tech-tag highlight">Next.js 14</span>
-        <span class="tech-tag highlight">TypeScript</span>
-        <span class="tech-tag highlight">PostgreSQL 16</span>
-        <span class="tech-tag highlight">Prisma ORM</span>
-        <span class="tech-tag">NextAuth.js</span>
-        <span class="tech-tag">Tailwind CSS</span>
-        <span class="tech-tag">Docker Compose</span>
-        <span class="tech-tag">Nginx</span>
-        <span class="tech-tag">Cloudflare CDN</span>
-        <span class="tech-tag">PayPal REST API</span>
-        <span class="tech-tag">hCaptcha</span>
-        <span class="tech-tag">VPS (Ubuntu 24)</span>
-      </div>
-    </div>
-
-    <!-- ARCHITECTURE -->
-    <div class="section reveal">
-      <div class="section-title">Architecture decisions</div>
-      <div class="feature-list">
-        <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Database schema</strong> — designed 12 models covering users, jobs, bids, messages, reviews, boosts, banners, and portfolio items. Added composite indexes on category, status, and boostedUntil for query performance</div></div>
-        <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Authentication</strong> — NextAuth.js with custom JWT callbacks supporting session updates without re-login. Email verification with expiring tokens. Spam protection: 50-account limit per IP over 7 days</div></div>
-        <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Boost & prioritisation system</strong> — boostedUntil fields on Job and Profile models, automatic priority ordering via Prisma, fair rotation among boosted items for equal top-position exposure</div></div>
-        <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Infrastructure</strong> — Docker Compose with persistent volumes, automated PostgreSQL backups (pg_dump, 7-day rotation), Nginx reverse proxy with SSL, Cloudflare for CDN and DDoS protection</div></div>
-        <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Performance</strong> — reduced Docker build cache from 84GB to 33GB (freed 51GB) through automated cleanup configuration. 99.9% uptime on single VPS</div></div>
-      </div>
-    </div>
-
-    <!-- MONETISATION -->
-    <div class="section reveal">
-      <div class="section-title">Monetisation</div>
-      <p>Designed two revenue streams built into the product from day one. Researched and compared local payment providers — MAIB eCommerce, Victoriabank, PayPal Business, Paddle, Stripe — and selected PayPal for its coverage of the Moldovan market without requiring a business entity.</p>
-      <div class="mono-grid">
-        <div class="mono-card">
-          <div class="mono-price">5€/mo</div>
-          <div class="mono-name">PRO Subscription</div>
-          <div class="mono-desc">Priority in search, unlimited job posts, image attachments, profile analytics, PRO badge across all cards and profiles. Automatic deactivation via cron on expiry.</div>
-        </div>
-        <div class="mono-card">
-          <div class="mono-price">2–5€</div>
-          <div class="mono-name">Boost (Jobs & Profiles)</div>
-          <div class="mono-desc">One-time payment for 7 or 14-day top placement. Fair rotation among boosted items. Automatic expiry. Available for both job posts and freelancer profiles.</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- KEY FEATURES -->
-    <div class="section reveal">
-      <div class="section-title">Key product features</div>
-      <div class="feature-list">
-        <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Job system</strong> — creation, moderation, status flow (Open → In Progress → Completed), filtering across 13 categories, budget range, sorting, pagination, full-text search</div></div>
-        <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Bid system</strong> — submit with price and message, client acceptance, automatic assignee designation, bilateral status tracking</div></div>
-        <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Real-time messenger</strong> — chat between users tied to specific jobs, active job display in chat header</div></div>
-        <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Freelancer profiles</strong> — portfolio with images, skills, hourly rate, categories, ratings, profile view counter, PRO analytics dashboard</div></div>
-        <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Review system</strong> — bilateral (client ↔ freelancer), only after bid acceptance, protected against manipulation</div></div>
-        <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Bilingual UI</strong> — full RU/RO interface with cookie-based switching, instant server component refresh via router.refresh() without page reload</div></div>
-      </div>
-    </div>
-
-    <!-- SEO & RESULTS -->
-    <div class="section reveal">
-      <div class="section-title">Results</div>
-      <div class="feature-list">
-        <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>100+ registered users</strong> acquired organically — no paid advertising</div></div>
-        <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>30+ jobs posted</strong> across 13 IT categories</div></div>
-        <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>First page on Google</strong> for "фриланс Молдова" — through technical SEO: dynamic sitemap.xml, generateMetadata() on all pages, canonical URLs, Open Graph tags</div></div>
-        <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>99.9% uptime</strong> on self-managed VPS infrastructure with automated monitoring and backups</div></div>
-        <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Live payment system</strong> — PayPal integration with webhook handling, supporting Visa/Mastercard without requiring a PayPal account</div></div>
-      </div>
-    </div>
-
-  </div>
-
-  <!-- BACK -->
-  <div class="back-section reveal">
-    <a href="index.html" class="btn-back">Back to portfolio</a>
-    <a href="https://freelance-moldova.com" target="_blank" rel="noopener" class="btn-live">Visit freelance-moldova.com</a>
-  </div>
-</div>
-
-<div class="cursor-glow" id="cursor-glow"></div>
+</section>
 
 <script>
-  const obs = new IntersectionObserver((entries) => {
-    let d = 0;
-    entries.forEach(e => {
-      if (e.isIntersecting) { setTimeout(() => e.target.classList.add('in'), d); d += 60; obs.unobserve(e.target); }
-    });
-  }, { threshold: 0.06 });
-  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
-
-  const glow = document.getElementById('cursor-glow');
-  let cx=0,cy=0,tx=0,ty=0;
-  document.addEventListener('mousemove', e => { tx=e.clientX; ty=e.clientY; });
-  (function loop(){ cx+=(tx-cx)*0.45; cy+=(ty-cy)*0.45; glow.style.left=cx+'px'; glow.style.top=cy+'px'; requestAnimationFrame(loop); })();
-  document.querySelectorAll('a,button').forEach(el => {
-    el.addEventListener('mouseenter', () => glow.classList.add('big'));
-    el.addEventListener('mouseleave', () => glow.classList.remove('big'));
-  });
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (i * 0.04) + 's'; io.observe(el); });
 </script>
+
 </body>
 </html>

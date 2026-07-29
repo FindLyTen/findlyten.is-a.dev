@@ -3,100 +3,89 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VAN7 Moldova — Case Study · Maxim Smirnov</title>
-  <meta name="description" content="How I built a multilingual digital agency website from scratch — custom i18n, animations, and infrastructure.">
+  <title>VAN7 Moldova — Maxim Smirnov</title>
+  <meta name="description" content="How I founded Moldova's first dedicated digital agency, defined the brand and service taxonomy, and built a 4-language web presence — AI-native, solo.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23ffffff'/><circle cx='16' cy='16' r='10' fill='%2318c952'/></svg>">
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --g0:#ffffff; --g1:#f7f7f5; --g2:#eeeeed; --g3:#dededd;
-      --g4:#ababaa; --g5:#606060; --g6:#282826; --g7:#0f0f0e;
-      --green:#18c952; --green-d:#12a340; --green-pale:#e6f9ed;
-      --ease-out:cubic-bezier(0.16,1,0.3,1);
-    }
+    *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+    :root { --g0:#fff; --g1:#f7f7f5; --g2:#eeeeed; --g3:#dededd; --g4:#ababaa; --g5:#606060; --g6:#282826; --g7:#0f0f0e; --green:#18c952; --green-d:#12a340; --green-pale:#e6f9ed; --ease-out:cubic-bezier(0.16,1,0.3,1); }
     html { scroll-behavior:smooth; }
     body { font-family:'Space Grotesk',system-ui,sans-serif; background:var(--g0); color:var(--g7); font-size:17px; line-height:1.6; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
-
     nav { position:fixed; top:0; left:0; right:0; z-index:100; height:58px; }
-    nav::before { content:''; position:absolute; inset:0; background:rgba(255,255,255,0.88); backdrop-filter:blur(18px); border-bottom:1px solid var(--g2); z-index:-1; }
-    .nav-inner { max-width:800px; margin:0 auto; padding:0 40px; height:100%; display:flex; align-items:center; justify-content:space-between; }
-    .nav-back { display:inline-flex; align-items:center; gap:8px; font-size:14px; font-weight:600; color:var(--g5); text-decoration:none; transition:color 0.2s; }
-    .nav-back:hover { color:var(--green); }
-    .nav-back svg { width:16px; height:16px; }
-    .nav-right { font-size:13px; color:var(--g4); }
+    nav::before { content:''; position:absolute; inset:0; background:rgba(255,255,255,0.88); backdrop-filter:blur(18px) saturate(160%); -webkit-backdrop-filter:blur(18px) saturate(160%); border-bottom:1px solid var(--g2); z-index:-1; }
+    .nav-inner { max-width:1100px; margin:0 auto; padding:0 40px; height:100%; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .nav-back { display:inline-flex; align-items:center; gap:8px; font-size:15px; font-weight:500; color:var(--g5); text-decoration:none; transition:color .2s; }
+    .nav-back:hover { color:var(--g7); }
+    .nav-name { font-size:15px; font-weight:600; color:var(--g5); }
+    .nav-name strong { color:var(--g7); }
+    .nav-hire { background:var(--g7); color:#fff; font-size:14px; font-weight:600; padding:8px 18px; border-radius:8px; text-decoration:none; transition:background .2s, transform .15s; }
+    .nav-hire:hover { background:var(--g6); transform:translateY(-1px); }
+    .wrap { max-width:820px; margin:0 auto; padding:0 40px; }
 
-    .wrap { max-width:800px; margin:0 auto; padding:0 40px; }
+    .hero { padding:130px 0 60px; }
+    .hero-eyebrow { font-size:13px; font-weight:600; color:var(--green-d); letter-spacing:0.04em; margin-bottom:18px; opacity:0; animation:fadeUp .6s var(--ease-out) .05s forwards; }
+    .hero h1 { font-size:clamp(48px,6.4vw,84px); font-weight:700; line-height:1.0; letter-spacing:-0.04em; color:var(--g7); margin-bottom:24px; opacity:0; animation:fadeUp .8s var(--ease-out) .12s forwards; }
+    .hero h1 em { font-family:'Instrument Serif',serif; font-style:italic; font-weight:400; color:var(--green); }
+    .hero-sub { font-size:20px; font-weight:300; color:var(--g5); line-height:1.65; max-width:680px; margin-bottom:36px; opacity:0; animation:fadeUp .7s var(--ease-out) .24s forwards; }
+    .hero-sub strong { color:var(--g7); font-weight:600; }
+    .hero-meta { display:grid; grid-template-columns:repeat(4,1fr); border:1.5px solid rgba(24,201,82,0.4); border-radius:14px; overflow:hidden; box-shadow:0 0 28px rgba(24,201,82,0.10); opacity:0; animation:fadeUp .6s var(--ease-out) .36s forwards; }
+    .hm-item { padding:22px 24px; border-right:1.5px solid rgba(24,201,82,0.22); }
+    .hm-item:last-child { border-right:none; }
+    .hm-n { font-size:30px; font-weight:700; letter-spacing:-0.04em; color:var(--g7); line-height:1; margin-bottom:5px; }
+    .hm-n .g { color:var(--green); }
+    .hm-l { font-size:12px; color:var(--g4); font-weight:500; line-height:1.4; }
 
-    .hero { padding:120px 0 60px; }
-    .hero-tag { display:inline-flex; align-items:center; gap:8px; background:var(--green-pale); border:1px solid rgba(24,201,82,0.25); border-radius:100px; padding:5px 14px; font-size:12px; font-weight:600; color:var(--green-d); letter-spacing:0.06em; text-transform:uppercase; margin-bottom:24px; }
-    .hero h1 { font-family:'Space Grotesk',sans-serif; font-size:clamp(36px,5vw,60px); font-weight:700; letter-spacing:-0.04em; color:var(--g7); line-height:1.05; margin-bottom:20px; }
-    .hero h1 span { color:var(--green); font-family:'Instrument Serif',serif; font-style:italic; font-weight:400; }
-    .hero-sub { font-size:18px; font-weight:300; color:var(--g5); line-height:1.7; max-width:600px; margin-bottom:40px; }
-    .hero-meta { display:flex; gap:32px; flex-wrap:wrap; padding-top:32px; border-top:1px solid var(--g3); }
-    .meta-item { display:flex; flex-direction:column; gap:4px; }
-    .meta-label { font-size:11px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--g4); }
-    .meta-value { font-size:14px; font-weight:600; color:var(--g7); }
-    .meta-value a { color:var(--green-d); text-decoration:none; border-bottom:1px solid rgba(24,201,82,0.3); }
+    section { padding:60px 0; }
+    .s-eyebrow { font-size:12px; font-weight:700; color:var(--green-d); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:14px; }
+    .s-title { font-size:clamp(28px,3.4vw,44px); font-weight:700; letter-spacing:-0.04em; line-height:1.1; margin-bottom:18px; }
+    .s-title em { font-family:'Instrument Serif',serif; font-style:italic; font-weight:400; color:var(--green); }
+    .s-body p { font-size:18px; font-weight:300; color:var(--g5); line-height:1.75; margin-bottom:18px; }
+    .s-body p strong { color:var(--g7); font-weight:600; }
+    .s-body p em { font-family:'Instrument Serif',serif; font-style:italic; color:var(--green-d); font-weight:400; }
+    .s-body ul { list-style:none; margin:18px 0; }
+    .s-body li { font-size:16px; color:var(--g5); padding:8px 0 8px 28px; position:relative; line-height:1.6; }
+    .s-body li::before { content:''; position:absolute; left:0; top:18px; width:8px; height:8px; border-radius:50%; background:var(--green); }
+    .s-body li strong { color:var(--g7); font-weight:600; }
 
-    .stats-row { display:grid; grid-template-columns:repeat(4,1fr); gap:2px; margin:60px 0; }
-    .stat-box { background:var(--g1); border:1px solid var(--g3); padding:24px 16px; border-radius:12px; text-align:center; transition:border-color 0.25s,transform 0.25s var(--ease-out),box-shadow 0.25s; }
-    .stat-box:hover { border-color:rgba(24,201,82,0.45); transform:translateY(-3px); box-shadow:0 8px 24px rgba(24,201,82,0.1); }
-    .stat-box:first-child { border:1.5px solid rgba(24,201,82,0.4); box-shadow:0 0 20px rgba(24,201,82,0.1); }
-    .stat-big { font-family:'Space Grotesk',sans-serif; font-size:32px; font-weight:700; color:var(--green); letter-spacing:-0.04em; line-height:1; margin-bottom:6px; }
-    .stat-desc { font-size:12px; color:var(--g4); font-weight:500; }
+    #how { background:var(--g1); }
+    .how-card { background:var(--g0); border:1.5px solid var(--g3); border-radius:14px; padding:28px; margin-bottom:14px; }
+    .how-card h3 { font-size:18px; font-weight:700; color:var(--g7); letter-spacing:-0.02em; margin-bottom:10px; }
+    .how-card p { font-size:15px; color:var(--g5); line-height:1.65; font-weight:300; }
 
-    .content { padding:20px 0 80px; }
-    .section { margin-bottom:60px; }
-    .section-title { font-family:'Space Grotesk',sans-serif; font-size:22px; font-weight:700; color:var(--g7); letter-spacing:-0.03em; margin-bottom:18px; padding-bottom:14px; position:relative; }
-    .section-title::after { content:''; position:absolute; bottom:0; left:0; width:100%; height:3px; background:var(--green); box-shadow:0 0 10px rgba(24,201,82,0.6); border-radius:2px; }
-    p { font-size:16px; font-weight:300; color:var(--g5); line-height:1.8; margin-bottom:14px; }
-    p strong { color:var(--g7); font-weight:600; }
+    .stack-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+    .stack-row span { font-size:13px; color:var(--g5); background:var(--g1); border:1px solid var(--g2); padding:6px 12px; border-radius:6px; font-weight:500; }
 
-    .tech-grid { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
-    .tech-tag { font-size:12px; font-weight:600; color:var(--g6); background:var(--g2); border:1px solid var(--g3); padding:6px 14px; border-radius:6px; letter-spacing:0.02em; transition:border-color 0.2s,background 0.2s; }
-    .tech-tag:hover { border-color:rgba(24,201,82,0.4); background:var(--green-pale); color:var(--green-d); }
-    .tech-tag.highlight { background:var(--green-pale); border-color:rgba(24,201,82,0.3); color:var(--green-d); }
+    .contact-card { background:var(--g7); color:#fff; border-radius:18px; padding:48px 40px; text-align:center; position:relative; overflow:hidden; }
+    .contact-card::before { content:''; position:absolute; inset:0; background:radial-gradient(circle at 50% 0%,rgba(24,201,82,0.18) 0%,transparent 60%); pointer-events:none; }
+    .contact-card h2 { font-size:clamp(24px,3vw,36px); font-weight:700; letter-spacing:-0.04em; line-height:1.1; margin-bottom:12px; position:relative; }
+    .contact-card h2 em { font-family:'Instrument Serif',serif; font-style:italic; font-weight:400; color:var(--green); }
+    .contact-card p { font-size:15px; color:rgba(255,255,255,0.7); font-weight:300; max-width:460px; margin:0 auto 24px; position:relative; }
+    .contact-links { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; position:relative; }
+    .contact-links a { display:inline-flex; align-items:center; gap:7px; font-size:14px; font-weight:600; padding:11px 20px; border-radius:8px; text-decoration:none; transition:transform .15s, background .2s; }
+    .contact-links a:hover { transform:translateY(-2px); }
+    .c-primary { background:var(--green); color:#fff; }
+    .c-primary:hover { background:var(--green-d); }
+    .c-secondary { background:rgba(255,255,255,0.08); color:#fff; border:1px solid rgba(255,255,255,0.12); }
+    .c-secondary:hover { background:rgba(255,255,255,0.14); }
 
-    .feature-list { display:grid; gap:12px; margin-top:16px; }
-    .feature-item { display:grid; grid-template-columns:20px 1fr; gap:12px; align-items:start; padding:14px 0; border-top:1px solid var(--g2); }
-    .feature-item:first-child { border-top:none; padding-top:0; }
-    .feature-dot { width:6px; height:6px; border-radius:50%; background:var(--green); box-shadow:0 0 6px rgba(24,201,82,0.5); margin-top:7px; }
-    .feature-text { font-size:15px; font-weight:300; color:var(--g5); line-height:1.65; }
-    .feature-text strong { color:var(--g7); font-weight:600; }
+    @keyframes fadeUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+    .reveal { opacity:0; transform:translateY(24px); transition:opacity .7s var(--ease-out), transform .7s var(--ease-out); }
+    .reveal.on { opacity:1; transform:translateY(0); }
 
-    /* PAGES GRID */
-    .pages-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:16px; }
-    .page-card { background:var(--g1); border:1px solid var(--g3); border-radius:10px; padding:18px 20px; transition:border-color 0.2s; }
-    .page-card:hover { border-color:rgba(24,201,82,0.4); }
-    .page-name { font-size:14px; font-weight:700; color:var(--g7); margin-bottom:4px; }
-    .page-desc { font-size:13px; font-weight:300; color:var(--g5); line-height:1.55; }
-
-    /* PROBLEM-SOLUTION */
-    .ps-item { background:var(--g1); border-left:3px solid var(--green); border-radius:0 10px 10px 0; padding:16px 20px; margin-bottom:12px; }
-    .ps-problem { font-size:13px; font-weight:700; color:#c44; margin-bottom:6px; text-transform:uppercase; letter-spacing:0.04em; }
-    .ps-solution { font-size:14px; font-weight:300; color:var(--g5); line-height:1.6; }
-    .ps-solution strong { color:var(--g7); font-weight:600; }
-
-    .back-section { padding:60px 0; border-top:1px solid var(--g2); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
-    .btn-back { display:inline-flex; align-items:center; gap:8px; background:var(--g7); color:#fff; font-size:14px; font-weight:600; padding:12px 24px; border-radius:8px; text-decoration:none; transition:background 0.2s,transform 0.15s; }
-    .btn-back:hover { background:var(--g6); transform:translateY(-1px); }
-    .btn-live { display:inline-flex; align-items:center; gap:8px; border:1.5px solid rgba(24,201,82,0.4); color:var(--green-d); font-size:14px; font-weight:600; padding:12px 24px; border-radius:8px; text-decoration:none; background:var(--green-pale); transition:all 0.2s; }
-    .btn-live:hover { border-color:var(--green); transform:translateY(-1px); }
-
-    .reveal { opacity:0; transform:translateY(20px); transition:opacity 0.6s var(--ease-out),transform 0.6s var(--ease-out); }
-    .reveal.in { opacity:1; transform:none; }
-
-    @media (pointer:fine) { *{cursor:none!important} }
-    .cursor-glow { position:fixed; pointer-events:none; z-index:9999; width:8px; height:8px; transform:translate(-50%,-50%); border-radius:50%; background:#18c952; box-shadow:0 0 4px 1px rgba(24,201,82,0.9),0 0 12px 4px rgba(24,201,82,0.35),0 0 28px 8px rgba(24,201,82,0.12); transition:width 0.25s,height 0.25s; }
-    .cursor-glow.big { width:13px; height:13px; }
-    @media (hover:none) { .cursor-glow{display:none} }
-
-    @media (max-width:640px) {
-      .wrap{padding:0 20px} .stats-row{grid-template-columns:1fr 1fr} .pages-grid{grid-template-columns:1fr}
-      .hero-meta{gap:20px} .back-section{flex-direction:column}
+    @media (max-width:760px) {
+      .hero-meta { grid-template-columns:1fr 1fr; }
+      .hm-item:nth-child(2) { border-right:none; }
+      .hm-item:nth-child(1), .hm-item:nth-child(2) { border-bottom:1.5px solid rgba(24,201,82,0.22); }
+      .wrap { padding:0 24px; }
+      .nav-inner { padding:0 24px; }
+    }
+    @media (max-width:480px) {
+      .hero-meta { grid-template-columns:1fr; }
+      .hm-item { border-right:none !important; border-bottom:1.5px solid rgba(24,201,82,0.22); }
+      .hm-item:last-child { border-bottom:none; }
     }
   </style>
 </head>
@@ -104,180 +93,134 @@
 
 <nav>
   <div class="nav-inner">
-    <a href="index.html" class="nav-back">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-       Back to portfolio
-     </a>
-   </div>
+    <a href="index.html" class="nav-back"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Back to portfolio</a>
+    <div class="nav-name"><strong>Maxim Smirnov</strong> · VAN7 Moldova</div>
+    <a href="https://van7-moldova.com" class="nav-hire">Visit live</a>
+  </div>
 </nav>
 
-<div class="wrap">
-  <div class="hero">
-    <h1>VAN7 <span>Moldova</span></h1>
-    <p class="hero-sub">How I built a fully multilingual digital agency website from scratch — custom internationalisation, interactive UI, and production infrastructure, with no frameworks.</p>
-    <div class="hero-meta">
-      <div class="meta-item">
-        <span class="meta-label">Role</span>
-        <span class="meta-value">Founder & Developer</span>
-      </div>
-      <div class="meta-item">
-        <span class="meta-label">Period</span>
-        <span class="meta-value">2026 – Present</span>
-      </div>
-      <div class="meta-item">
-        <span class="meta-label">Live at</span>
-        <span class="meta-value"><a href="https://van7-moldova.com" target="_blank">van7-moldova.com</a></span>
-      </div>
-      <div class="meta-item">
-        <span class="meta-label">Stack</span>
-        <span class="meta-value">Vanilla JS · Custom i18n · Nginx</span>
-      </div>
+<header class="hero wrap">
+  <div class="hero-eyebrow">Digital Agency · 2026 – Present</div>
+  <h1>VAN7 <em>Moldova.</em></h1>
+  <p class="hero-sub">How I founded Moldova's first dedicated digital agency, defined the brand and service taxonomy from scratch, and built a <strong>fully multilingual web presence</strong> across 4 languages — AI-native, solo.</p>
+  <div class="hero-meta">
+    <div class="hm-item"><div class="hm-n">4</div><div class="hm-l">Languages supported</div></div>
+    <div class="hm-item"><div class="hm-n">34<span class="g">+</span></div><div class="hm-l">Services listed</div></div>
+    <div class="hm-item"><div class="hm-n">6</div><div class="hm-l">Service categories</div></div>
+    <div class="hm-item"><div class="hm-n">5</div><div class="hm-l">Pages per language</div></div>
+  </div>
+</header>
+
+<section class="wrap reveal">
+  <div class="s-eyebrow">The problem</div>
+  <h2 class="s-title">Moldovan businesses needed <em>local</em> agency support.</h2>
+  <div class="s-body">
+    <p>Moldovan businesses — from real estate to retail — increasingly needed professional digital marketing, branding, and web presence. But the local options were either absent or priced for enterprise. International agencies didn't understand the market, the languages, or the constraints.</p>
+    <p>I founded <strong>VAN7</strong> to close that gap: a Moldovan digital agency built specifically for Moldovan businesses, speaking their languages.</p>
+  </div>
+</section>
+
+<section class="wrap reveal">
+  <div class="s-eyebrow">My role</div>
+  <h2 class="s-title">Founder — <em>brand to execution.</em></h2>
+  <div class="s-body">
+    <p>I owned the full client-facing lifecycle, not just the website:</p>
+    <ul>
+      <li><strong>Brand identity</strong> — defined the VAN7 name, positioning, and visual language</li>
+      <li><strong>Service taxonomy</strong> — structured 34+ services across 6 categories that map to what Moldovan businesses actually buy</li>
+      <li><strong>Client lifecycle</strong> — from initial inquiry through campaign execution</li>
+      <li><strong>Multilingual strategy</strong> — decided to serve EN/RU/RO/UK simultaneously, not as an afterthought</li>
+      <li><strong>Direction of the build</strong> — AI coding agents (opencode / Claude Code style) under my control</li>
+    </ul>
+  </div>
+</section>
+
+<section class="wrap reveal">
+  <div class="s-eyebrow">Product decisions</div>
+  <h2 class="s-title">Designed for <em>Moldova's reality.</em></h2>
+  <div class="s-body">
+    <p>Building for Moldova's multilingual market is not a feature — it's the foundation. I made product decisions that reflect this:</p>
+    <ul>
+      <li><strong>4 languages from day one</strong> — English, Russian, Romanian, Ukrainian. Moldova's audience is not monolingual, and neither is the agency</li>
+      <li><strong>Service-led navigation</strong> — 34+ services indexed across 6 categories, optimised for SEO long-tail coverage in each language</li>
+      <li><strong>Brand-led trust signals</strong> — partner case studies, outcomes-focused copy, and visual identity designed to compete with international agencies</li>
+      <li><strong>Positioning against international alternatives</strong> — explicitly cheaper, faster, and locally fluent</li>
+    </ul>
+  </div>
+</section>
+
+<section class="wrap reveal">
+  <div class="s-eyebrow">Growth & outcomes</div>
+  <h2 class="s-title">A <em>real</em> agency, not a side project.</h2>
+  <div class="s-body">
+    <p>VAN7 operates as a live business — taking client work, executing campaigns, and growing a multilingual web presence that ranks for relevant Moldovan digital agency queries across multiple languages.</p>
+    <ul>
+      <li><strong>4-language live website</strong> with independent per-language SEO positioning</li>
+      <li><strong>34+ indexed service pages</strong> — each a potential entry point for organic discovery</li>
+      <li><strong>Active client pipeline</strong> — the agency operates, not just exists</li>
+    </ul>
+  </div>
+</section>
+
+<section id="how" class="reveal">
+  <div class="wrap">
+    <div class="s-eyebrow">How I worked</div>
+    <h2 class="s-title">Built <em>AI-native.</em></h2>
+    <div class="s-body" style="margin-bottom:36px;">
+      <p>I want to be direct about this: <strong>I don't write production code by hand, and I don't pretend to.</strong> I direct AI coding agents — tools like <strong>opencode</strong> and <strong>Claude Code</strong> — to build the product under my control, end to end. The brand, the service taxonomy, the multilingual strategy, the positioning — all mine. The execution layer is AI-assisted.</p>
+      <p>This is how a solo founder can ship a 4-language agency website without an engineering team.</p>
+    </div>
+
+    <div class="how-card">
+      <h3>What I owned entirely</h3>
+      <p>Brand identity, service taxonomy, multilingual strategy, content positioning, target audience definition, client lifecycle, pricing, partner case studies. Every decision that answers "what is this agency?" — mine.</p>
+    </div>
+
+    <div class="how-card">
+      <h3>What I directed AI agents to handle</h3>
+      <p>Building the 4-language web presence per my spec: page layouts, navigation, multilingual content structure, visual polish, deployment. I reviewed every change and decided what shipped — but I'm not the one typing the code.</p>
+    </div>
+
+    <div class="how-card">
+      <h3>Stack used in this build</h3>
+      <p>The technology choices were driven by what lets AI agents ship fastest and what's reliable to operate — not by personal framework mastery. List for reference, not as personal hard skills:</p>
+      <div class="stack-row"><span>HTML5</span><span>CSS Grid/Flexbox</span><span>Vanilla JavaScript</span><span>SVG</span><span>Nginx</span><span>Cloudflare CDN</span><span>Python (Pillow)</span><span>SSH/SCP deploy</span></div>
     </div>
   </div>
+</section>
 
-  <div class="stats-row reveal">
-    <div class="stat-box">
-      <div class="stat-big">4</div>
-      <div class="stat-desc">Languages supported</div>
-    </div>
-    <div class="stat-box">
-      <div class="stat-big">5</div>
-      <div class="stat-desc">Full pages × 4 langs</div>
-    </div>
-    <div class="stat-box">
-      <div class="stat-big">34+</div>
-      <div class="stat-desc">Services listed</div>
-    </div>
-    <div class="stat-box">
-      <div class="stat-big">0</div>
-      <div class="stat-desc">Frameworks used</div>
+<section class="wrap reveal">
+  <div class="s-eyebrow">What I learned</div>
+  <h2 class="s-title">Founder lessons <em>from a live agency.</em></h2>
+  <div class="s-body">
+    <ul>
+      <li><strong>Multilingual is product strategy, not a feature.</strong> Building for 4 languages from day one shaped every decision</li>
+      <li><strong>Service taxonomy is SEO.</strong> 34+ well-structured service pages is more valuable than one homepage</li>
+      <li><strong>Local positioning beats global polish.</strong> Moldovan businesses want an agency that speaks their language — not a cheaper international one</li>
+      <li><strong>AI-native works for client services too.</strong> A solo founder can run a multilingual agency without scaling headcount</li>
+    </ul>
+  </div>
+</section>
+
+<section class="wrap reveal" style="padding-bottom:100px;">
+  <div class="contact-card">
+    <h2>Hiring a founder-minded <em>PM or growth</em> hire?</h2>
+    <p>I built and operate this agency solo. I can talk through every brand, positioning, and product decision — backed by a live business.</p>
+    <div class="contact-links">
+      <a href="mailto:hello@findlyten.is-a.dev" class="c-primary">Email me</a>
+      <a href="https://t.me/findlyten" class="c-secondary">Telegram</a>
+      <a href="Maxim_Smirnov_Resume.pdf" class="c-secondary">Resume PDF</a>
+      <a href="index.html" class="c-secondary">All work</a>
     </div>
   </div>
-
-  <div class="content">
-
-    <div class="section reveal">
-      <div class="section-title">The problem</div>
-      <p>Moldovan businesses needed professional digital marketing but had no local agency to turn to — only expensive international options with no understanding of the local market or language needs. I founded VAN7 to close that gap, and built the agency's entire web presence myself.</p>
-      <p><strong>The challenge:</strong> serve clients across Moldova's multilingual reality — Romanian, Russian, Ukrainian, and English speakers — with a fast, polished site built without relying on heavy frameworks.</p>
-    </div>
-
-    <div class="section reveal">
-      <div class="section-title">Technical stack</div>
-      <p>Built with vanilla web technologies by choice — full control over performance and behaviour, zero framework overhead, fast load times even on a single VPS.</p>
-      <div class="tech-grid">
-        <span class="tech-tag highlight">HTML5</span>
-        <span class="tech-tag highlight">CSS3 (Grid/Flexbox)</span>
-        <span class="tech-tag highlight">Vanilla JavaScript ES6+</span>
-        <span class="tech-tag">SVG illustrations</span>
-        <span class="tech-tag">Nginx</span>
-        <span class="tech-tag">Cloudflare CDN</span>
-        <span class="tech-tag">VPS (Ubuntu 24)</span>
-        <span class="tech-tag">Python (Pillow)</span>
-        <span class="tech-tag">SSH/SCP deploy</span>
-      </div>
-    </div>
-
-    <div class="section reveal">
-      <div class="section-title">Custom internationalisation system</div>
-      <p>Built a complete i18n system from scratch — no library, no framework. Translations for English, Russian, Romanian, and Ukrainian live in a single i18n.js file, applied dynamically via data-i18n attributes. Each language lives in its own directory (/ru/, /ro/, /uk/) with language auto-detected from the URL and persisted across navigation.</p>
-      <div class="feature-list">
-        <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>4 full language versions</strong> — every page exists in EN, RU, RO, and UK with independent routing</div></div>
-        <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Instant switching</strong> — language changes without page reload, state persists during navigation</div></div>
-        <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Custom SVG flag icons</strong> — replaced emoji flags after discovering they don't render correctly on Windows</div></div>
-      </div>
-    </div>
-
-    <div class="section reveal">
-      <div class="section-title">Site structure</div>
-      <div class="pages-grid">
-        <div class="page-card">
-          <div class="page-name">Home</div>
-          <div class="page-desc">Animated word carousel hero, marquee ticker, stats block, industries section with hover-spotlight, "how we work" cards, CTA banner</div>
-        </div>
-        <div class="page-card">
-          <div class="page-name">Services</div>
-          <div class="page-desc">Filterable grid of 34+ services across 6 categories with live result counter and category filtering</div>
-        </div>
-        <div class="page-card">
-          <div class="page-name">Partners</div>
-          <div class="page-desc">Partner case studies with descriptions and outcomes</div>
-        </div>
-        <div class="page-card">
-          <div class="page-name">About</div>
-          <div class="page-desc">Mission, vision, approach, and team presentation</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="section reveal">
-      <div class="section-title">Interactive UI components</div>
-      <div class="feature-list">
-        <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Sticky navbar</strong> — blur effect on scroll, responsive hamburger menu, custom language switcher with SVG flags</div></div>
-        <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Cursor spotlight effect</strong> — purple glow follows the cursor on service cards and industry blocks, built with CSS custom properties (--mx, --my) and JS mousemove tracking</div></div>
-        <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Scroll animations</strong> — IntersectionObserver-driven reveal effects with staggered card animations</div></div>
-        <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Service filtering</strong> — vanilla JS category filter with animated show/hide and live result counter, no libraries</div></div>
-        <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><strong>Hero word carousel</strong> — automatic word rotation using CSS clip-path animation, adapted for varying text lengths across languages</div></div>
-      </div>
-    </div>
-
-    <div class="section reveal">
-      <div class="section-title">Performance & deployment</div>
-      <div class="feature-list">
-        <div class="feature-item"><div class="feature-dot"></div><div class="feature-text">All CSS inlined per page to minimise HTTP requests</div></div>
-        <div class="feature-item"><div class="feature-dot"></div><div class="feature-text">Image optimisation pipeline using Python/Pillow — background removal with anti-aliased alpha masks, format conversion, compression</div></div>
-        <div class="feature-item"><div class="feature-dot"></div><div class="feature-text">Cloudflare CDN for static caching and SSL termination</div></div>
-        <div class="feature-item"><div class="feature-dot"></div><div class="feature-text">Manual SSH/SCP deployment pipeline to a self-managed VPS running Nginx</div></div>
-      </div>
-    </div>
-
-    <div class="section reveal">
-      <div class="section-title">Technical problems I solved</div>
-      <div class="ps-item">
-        <div class="ps-problem">Problem</div>
-        <div class="ps-solution"><strong>overflow:hidden broke position:sticky</strong> — the main container's overflow-x:hidden silently disabled the sticky navbar. Solved by switching the affected element to fixed positioning.</div>
-      </div>
-      <div class="ps-item">
-        <div class="ps-problem">Problem</div>
-        <div class="ps-solution"><strong>Cursor spotlight rendered in the wrong position on load</strong> — the default CSS custom property value caused the glow to appear at 50% before the first mouse movement. Fixed by defaulting to an off-screen value instead.</div>
-      </div>
-      <div class="ps-item">
-        <div class="ps-problem">Problem</div>
-        <div class="ps-solution"><strong>Emoji flags broke on Windows</strong> — flag emoji rendered as plain text ("GB", "RU") on Windows machines. Replaced with inline SVG flags for guaranteed cross-platform rendering.</div>
-      </div>
-      <div class="ps-item">
-        <div class="ps-problem">Problem</div>
-        <div class="ps-solution"><strong>i18n race condition</strong> — translations occasionally applied before the DOM finished loading. Fixed by checking document.readyState before running the translation pass.</div>
-      </div>
-    </div>
-
-  </div>
-
-  <div class="back-section reveal">
-    <a href="index.html" class="btn-back">Back to portfolio</a>
-    <a href="https://van7-moldova.com" target="_blank" rel="noopener" class="btn-live">Visit van7-moldova.com</a>
-  </div>
-</div>
-
-<div class="cursor-glow" id="cursor-glow"></div>
+</section>
 
 <script>
-  const obs = new IntersectionObserver((entries) => {
-    let d = 0;
-    entries.forEach(e => {
-      if (e.isIntersecting) { setTimeout(() => e.target.classList.add('in'), d); d += 60; obs.unobserve(e.target); }
-    });
-  }, { threshold: 0.06 });
-  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
-
-  const glow = document.getElementById('cursor-glow');
-  let cx=0,cy=0,tx=0,ty=0;
-  document.addEventListener('mousemove', e => { tx=e.clientX; ty=e.clientY; });
-  (function loop(){ cx+=(tx-cx)*0.45; cy+=(ty-cy)*0.45; glow.style.left=cx+'px'; glow.style.top=cy+'px'; requestAnimationFrame(loop); })();
-  document.querySelectorAll('a,button').forEach(el => {
-    el.addEventListener('mouseenter', () => glow.classList.add('big'));
-    el.addEventListener('mouseleave', () => glow.classList.remove('big'));
-  });
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (i * 0.04) + 's'; io.observe(el); });
 </script>
+
 </body>
 </html>

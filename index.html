@@ -103,6 +103,11 @@
 
     /* CAPABILITIES */
     .caps { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
+    #tools { background:var(--g1); }
+    .tools-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+    .tool-cat h4 { font-size:11px; font-weight:700; color:var(--green-d); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:10px; }
+    .tool-tags { display:flex; flex-wrap:wrap; gap:5px; }
+    .tool-tags span { font-size:12px; color:var(--g5); background:var(--g0); border:1px solid var(--g3); padding:4px 9px; border-radius:5px; font-weight:500; }
     #creds { background:var(--g1); }
     .cert-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; max-width:760px; }
     .cert-card { background:var(--g0); border:1.5px solid var(--g3); border-radius:14px; padding:14px; text-decoration:none; transition:border-color .3s, transform .3s var(--ease-out), box-shadow .3s; display:block; }
@@ -169,6 +174,7 @@
       .stat:nth-child(1), .stat:nth-child(2) { border-bottom:1.5px solid rgba(24,201,82,0.22); }
       .work-grid { grid-template-columns:1fr; }
       .caps { grid-template-columns:1fr 1fr; }
+      .tools-grid { grid-template-columns:1fr 1fr; }
       .cert-grid { grid-template-columns:1fr 1fr; }
       .role-list { grid-template-columns:1fr 1fr; }
       .about-grid { grid-template-columns:1fr; gap:40px; }
@@ -182,6 +188,7 @@
       .stat { border-right:none !important; border-bottom:1.5px solid rgba(24,201,82,0.22); }
       .stat:last-child { border-bottom:none; }
       .caps { grid-template-columns:1fr; }
+      .tools-grid { grid-template-columns:1fr; }
       .cert-grid { grid-template-columns:1fr; }
       .role-list { grid-template-columns:1fr; }
       .contact-card { padding:48px 28px; }
@@ -208,7 +215,7 @@
     <h1>I keep product teams <em>shipping</em> — roadmaps, sprints, delivery.</h1>
     <p class="hero-sub">Product coordinator with <strong>2 years of remote experience</strong> shipping SaaS, marketplace, and agency products end-to-end. Coordinated dev teams of 5+, maintained roadmaps in Jira and Notion, ran sprint rituals, owned release timelines. Strong at <strong>unblocking engineers, translating business goals into specs,</strong> and driving features to launch on schedule.</p>
     <div class="hero-cta">
-      <a href="pm.html" class="btn-d">View full profile <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></a>
+      <a href="mailto:maxsmirnov428@gmail.com" class="btn-d">Email me <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
       <a href="#work" class="btn-l">See what I've built</a>
     </div>
   </div>
@@ -350,18 +357,17 @@
   </div>
 </section>
 
-<section id="roles-link" class="reveal">
+<section id="tools" class="reveal">
   <div class="wrap">
     <div class="s-head">
-      <h2 class="s-title" style="color:#fff">Detailed <em>profile.</em></h2>
-      <p class="s-lead">A focused page with my full product coordination experience, capabilities, stack, and outcomes.</p>
+      <h2 class="s-title">Tools <em>I use.</em></h2>
+      <p class="s-lead">The day-to-day stack I reach for when coordinating product.</p>
     </div>
-    <div class="role-list">
-      <a href="pm.html" class="role-pill">
-        <div class="role-pill-n">01</div>
-        <div class="role-pill-t">Product Coordinator</div>
-        <div class="role-pill-d">Full profile · 2 years · SaaS, marketplace, agency</div>
-      </a>
+    <div class="tools-grid">
+      <div class="tool-cat"><h4>Product</h4><div class="tool-tags"><span>Jira</span><span>Notion</span><span>Confluence</span><span>Linear</span><span>Trello</span><span>Asana</span></div></div>
+      <div class="tool-cat"><h4>Comms</h4><div class="tool-tags"><span>Slack</span><span>Zoom</span><span>Google Meet</span><span>Loom</span><span>Google Workspace</span></div></div>
+      <div class="tool-cat"><h4>Process</h4><div class="tool-tags"><span>Scrum</span><span>Kanban</span><span>RICE</span><span>ICE</span><span>MoSCoW</span></div></div>
+      <div class="tool-cat"><h4>Review</h4><div class="tool-tags"><span>Figma (review)</span><span>Amplitude (basics)</span><span>Google Analytics</span></div></div>
     </div>
   </div>
 </section>

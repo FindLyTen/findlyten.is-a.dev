@@ -105,9 +105,14 @@
     .caps { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
     #tools { background:var(--g1); }
     .tools-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
-    .tool-cat h4 { font-size:11px; font-weight:700; color:var(--green-d); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:10px; }
+    .tool-cat { background:var(--g0); border:1px solid var(--g3); border-radius:14px; padding:24px 22px; transition:border-color .3s, transform .3s var(--ease-out), box-shadow .3s; }
+    .tool-cat:hover { border-color:rgba(24,201,82,0.45); transform:translateY(-3px); box-shadow:0 10px 28px rgba(0,0,0,0.05); }
+    .tool-icon { width:38px; height:38px; border-radius:10px; background:var(--green-pale); display:flex; align-items:center; justify-content:center; color:var(--green-d); margin-bottom:14px; }
+    .tool-icon svg { width:20px; height:20px; }
+    .tool-cat h4 { font-size:14px; font-weight:700; color:var(--g7); letter-spacing:-0.01em; margin-bottom:10px; text-transform:none; }
     .tool-tags { display:flex; flex-wrap:wrap; gap:5px; }
-    .tool-tags span { font-size:12px; color:var(--g5); background:var(--g0); border:1px solid var(--g3); padding:4px 9px; border-radius:5px; font-weight:500; }
+    .tool-tags span { font-size:12px; color:var(--g5); background:var(--g1); border:1px solid var(--g2); padding:4px 10px; border-radius:6px; font-weight:500; transition:color .15s, border-color .15s; }
+    .tool-cat:hover .tool-tags span { border-color:var(--g3); color:var(--g6); }
     #creds { background:var(--g1); }
     .cert-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; max-width:760px; }
     .cert-card { background:var(--g0); border:1.5px solid var(--g3); border-radius:14px; padding:14px; text-decoration:none; transition:border-color .3s, transform .3s var(--ease-out), box-shadow .3s; display:block; }
@@ -233,10 +238,10 @@
 
 <section id="work" class="reveal">
   <div class="wrap">
-    <div class="s-head">
-      <h2 class="s-title">Things I've <em>actually shipped.</em></h2>
-      <p class="s-lead">Live platforms with real users — not tutorials, not redesigns. Each started from identifying an empty niche and ended with production infrastructure I built and operate.</p>
-    </div>
+     <div class="s-head">
+       <h2 class="s-title">Live products I <em>coordinated.</em></h2>
+       <p class="s-lead">Two live products with public URLs and real users — full case studies available. My full work history, including roles without a public site, is below in Experience.</p>
+     </div>
     <div class="work-grid">
 
       <a href="freelance.html" class="work-card">
@@ -267,7 +272,7 @@
   <div class="wrap">
     <div class="s-head">
       <h2 class="s-title">Work <em>history.</em></h2>
-      <p class="s-lead">Beyond my own products — professional roles and collaborations.</p>
+      <p class="s-lead">My full work history — including roles without a public-facing product, plus the live products above.</p>
     </div>
 
     <div class="exp-row">
@@ -364,10 +369,26 @@
       <p class="s-lead">The day-to-day stack I reach for when coordinating product.</p>
     </div>
     <div class="tools-grid">
-      <div class="tool-cat"><h4>Product</h4><div class="tool-tags"><span>Jira</span><span>Notion</span><span>Confluence</span><span>Linear</span><span>Trello</span><span>Asana</span></div></div>
-      <div class="tool-cat"><h4>Comms</h4><div class="tool-tags"><span>Slack</span><span>Zoom</span><span>Google Meet</span><span>Loom</span><span>Google Workspace</span></div></div>
-      <div class="tool-cat"><h4>Process</h4><div class="tool-tags"><span>Scrum</span><span>Kanban</span><span>RICE</span><span>ICE</span><span>MoSCoW</span></div></div>
-      <div class="tool-cat"><h4>Review</h4><div class="tool-tags"><span>Figma (review)</span><span>Amplitude (basics)</span><span>Google Analytics</span></div></div>
+      <div class="tool-cat">
+        <div class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/></svg></div>
+        <h4>Product</h4>
+        <div class="tool-tags"><span>Jira</span><span>Notion</span><span>Confluence</span><span>Linear</span><span>Trello</span><span>Asana</span></div>
+      </div>
+      <div class="tool-cat">
+        <div class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg></div>
+        <h4>Comms</h4>
+        <div class="tool-tags"><span>Slack</span><span>Zoom</span><span>Google Meet</span><span>Loom</span><span>Google Workspace</span></div>
+      </div>
+      <div class="tool-cat">
+        <div class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg></div>
+        <h4>Process</h4>
+        <div class="tool-tags"><span>Scrum</span><span>Kanban</span><span>RICE</span><span>ICE</span><span>MoSCoW</span></div>
+      </div>
+      <div class="tool-cat">
+        <div class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></div>
+        <h4>Review &amp; Analytics</h4>
+        <div class="tool-tags"><span>Figma (review)</span><span>Amplitude</span><span>Google Analytics</span></div>
+      </div>
     </div>
   </div>
 </section>
@@ -398,7 +419,6 @@
       <a href="mailto:maxsmirnov428@gmail.com" class="c-primary">Email me</a>
       <a href="https://t.me/findlyten" class="c-secondary">Telegram</a>
       <a href="https://www.linkedin.com/in/maxim-smirnov-product" class="c-secondary">LinkedIn</a>
-      <a href="https://github.com/FindLyTen" class="c-secondary">GitHub</a>
       <a href="https://github.com/FindLyTen" class="c-secondary">GitHub</a>
     </div>
   </div>

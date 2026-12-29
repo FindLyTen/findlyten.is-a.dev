@@ -1,5 +1,3 @@
-![banner](docs/banner.png)
-
 # findlyten.is-a.dev
 
 Personal site and portfolio — static HTML, no build step, served by GitHub Pages.
@@ -23,6 +21,5 @@ Static files only — edit the HTML, commit to `main`, Pages redeploys in about 
 index.html      main page
 freelance.html  services page
 van7.html       VAN7 page
-docs/banner.png social preview
 *.jpg, me.png   images used on the pages
 ```
